@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>かんたん板材CAD｜木工の設計と構造チェック</title>
+  <meta name="description" content="板の大きさと配置だけで木工作品（本立て・棚・小物入れなど）を設計し、たわみ・ぐらつき・転倒・木取りを確かめられる教材アプリです。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🪵</span>
+      <div>
+        <h1 class="brand-title">かんたん板材CAD</h1>
+        <p class="brand-subtitle">板を組み合わせて設計・構造チェック・木取り</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btn-undo" class="btn btn-secondary" disabled aria-label="元に戻す">
+        ↩ 元に戻す <span id="undo-count" class="badge-mini"></span>
+      </button>
+      <button type="button" id="btn-theme" class="btn btn-icon" aria-label="画面の明るさを切り替える" title="ライト／ダーク表示の切り替え">
+        🌓
+      </button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <main class="app-layout">
+    <!-- 1. 3D表示エリア -->
+    <section class="pane-3d" aria-label="3Dプレビュー">
+      <div class="viewer-card">
+        <div class="viewer-toolbar">
+          <div class="view-buttons" role="group" aria-label="視点の切り替え">
+            <button type="button" class="btn btn-chip is-active" data-view="iso">ななめ</button>
+            <button type="button" class="btn btn-chip" data-view="front">正面</button>
+            <button type="button" class="btn btn-chip" data-view="side">側面</button>
+            <button type="button" class="btn btn-chip" data-view="top">上から</button>
+          </div>
+          <div id="overall-pill" class="overall-pill" aria-live="polite">
+            幅 0 × 高さ 0 × 奥行き 0 mm（0枚）
+          </div>
+        </div>
+
+        <div id="canvas-wrap" class="canvas-wrap">
+          <div id="sway-banner" class="sway-banner" hidden>
+            👉 横から押しています…
+          </div>
+          <div id="webgl-error" class="webgl-error" hidden role="alert">
+            <p class="webgl-error-title">3D表示を始められませんでした</p>
+            <p class="webgl-error-desc">ページを再読み込みするか、別のブラウザ（Chrome・Edge・Safari）で開いてください。部品一覧・構造チェック・木取り・データのコピーはそのまま使えます。</p>
+          </div>
+        </div>
+
+        <div class="viewer-footer">
+          <span class="viewer-hint">1本指（ドラッグ）：回転 ／ 2本指（右ドラッグ・ホイール）：移動・拡大 ／ 板をタップして選択</span>
+          <span class="viewer-legend">
+            <span class="legend-item"><i class="dot dot-selected"></i>選択中</span>
+            <span class="legend-item"><i class="dot dot-warn"></i>たわみ注意</span>
+            <span class="legend-item"><i class="dot dot-bad"></i>たわみ問題</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右カラム（900px未満では 2.操作欄 → 3.チェック の順に縦並び） -->
+    <div class="right-column">
+      <nav class="quick-nav" aria-label="セクション移動">
+        <a href="#sec-design" class="quick-nav-link">1. 設計・操作</a>
+        <a href="#sec-checks" class="quick-nav-link">2. 構造チェック</a>
+        <a href="#sec-cutting" class="quick-nav-link">3. 部品表・木取り</a>
+      </nav>
+
+      <!-- 2. 操作欄 -->
+      <section id="sec-design" class="pane-controls card-stack" aria-label="設計の操作">
+        <!-- ひな形と追加 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ひな形・板の追加</h2>
+          </div>
+          <div class="template-row">
+            <span class="field-label">ひな形を選ぶ（板の厚さ12mm）</span>
+            <div class="btn-grid-2" role="group" aria-label="ひな形を選ぶ">
+              <button type="button" class="btn btn-secondary js-template-btn" data-template="bookstand">📚 本立て</button>
+              <button type="button" class="btn btn-secondary js-template-btn" data-template="shelf2">🗄️ 2段の棚</button>
+              <button type="button" class="btn btn-secondary js-template-btn" data-template="organizer">📦 小物入れ</button>
+              <button type="button" class="btn btn-secondary js-template-btn" data-template="blank">📄 白紙から</button>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" id="btn-add-board" class="btn btn-primary btn-block">
+              ＋ 板を追加（200×12×150mm）
+            </button>
+          </div>
+        </div>
+
+        <!-- 部品一覧（選択ボタン） -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">板の一覧（タップして選ぶ）</h2>
+            <span id="board-count-badge" class="count-badge">0 / 80枚</span>
+          </div>
+          <div id="board-list" class="board-list" role="listbox" aria-label="板の一覧"></div>
+        </div>
+
+        <!-- 選んだ板の編集 -->
+        <div class="card" id="editor-card">
+          <div class="card-header">
+            <h2 class="card-title">選んだ板の調整</h2>
+            <span id="selected-indicator" class="selected-badge">未選択</span>
+          </div>
+
+          <div id="editor-empty" class="empty-state">
+            3D画面の板か、上の「板の一覧」のボタンを押すと、ここで大きさや位置を変えられます。
+          </div>
+
+          <div id="editor-body" class="editor-body" hidden>
+            <div class="name-color-row">
+              <div class="name-field">
+                <label for="inp-name" class="field-label">板の名前（20文字まで）</label>
+                <input type="text" id="inp-name" class="input-text" maxlength="20" placeholder="例：底板、左の側板">
+              </div>
+              <div class="color-field">
+                <span class="field-label">板の色</span>
+                <div id="color-swatches" class="color-swatches" role="radiogroup" aria-label="板の色"></div>
+              </div>
+            </div>
+
+            <div class="sub-heading">大きさ（3〜2000 mm）</div>
+            <div class="stepper-grid">
+              <div class="stepper-row">
+                <label for="inp-w" class="stepper-label">幅（よこ）</label>
+                <div class="stepper-ctrl">
+                  <button type="button" class="btn btn-step" data-step-target="w" data-step="-10" aria-label="幅を10mm減らす">−10</button>
+                  <input type="number" id="inp-w" class="input-num" inputmode="numeric" min="3" max="2000" step="1">
+                  <button type="button" class="btn btn-step" data-step-target="w" data-step="10" aria-label="幅を10mm増やす">＋10</button>
+                </div>
+              </div>
+
+              <div class="stepper-row">
+                <label for="inp-h" class="stepper-label">高さ</label>
+                <div class="stepper-ctrl">
+                  <button type="button" class="btn btn-step" data-step-target="h" data-step="-10" aria-label="高さを10mm減らす">−10</button>
+                  <input type="number" id="inp-h" class="input-num" inputmode="numeric" min="3" max="2000" step="1">
+                  <button type="button" class="btn btn-step" data-step-target="h" data-step="10" aria-label="高さを10mm増やす">＋10</button>
+                </div>
+              </div>
+
+              <div class="stepper-row">
+                <label for="inp-d" class="stepper-label">奥行き</label>
+                <div class="stepper-ctrl">
+                  <button type="button" class="btn btn-step" data-step-target="d" data-step="-10" aria-label="奥行きを10mm減らす">−10</button>
+                  <input type="number" id="inp-d" class="input-num" inputmode="numeric" min="3" max="2000" step="1">
+                  <button type="button" class="btn btn-step" data-step-target="d" data-step="10" aria-label="奥行きを10mm増やす">＋10</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-heading">位置（mm・高さは0以上）</div>
+            <div class="stepper-grid">
+              <div class="stepper-row">
+                <label for="inp-x" class="stepper-label">位置 よこ</label>
+                <div class="stepper-ctrl">
+                  <button type="button" class="btn btn-step" data-step-target="x" data-step="-10" aria-label="よこ位置を10mm減らす">−10</button>
+                  <input type="number" id="inp-x" class="input-num" min="-5000" max="5000" step="1">
+                  <button type="button" class="btn btn-step" data-step-target="x" data-step="10" aria-label="よこ位置を10mm増やす">＋10</button>
+                </div>
+              </div>
+
+              <div class="stepper-row">
+                <label for="inp-y" class="stepper-label">位置 高さ</label>
+                <div class="stepper-ctrl">
+                  <button type="button" class="btn btn-step" data-step-target="y" data-step="-10" aria-label="高さ位置を10mm減らす">−10</button>
+                  <input type="number" id="inp-y" class="input-num" inputmode="numeric" min="0" max="5000" step="1">
+                  <button type="button" class="btn btn-step" data-step-target="y" data-step="10" aria-label="高さ位置を10mm増やす">＋10</button>
+                </div>
+              </div>
+
+              <div class="stepper-row">
+                <label for="inp-z" class="stepper-label">位置 奥</label>
+                <div class="stepper-ctrl">
+                  <button type="button" class="btn btn-step" data-step-target="z" data-step="-10" aria-label="奥の位置を10mm減らす">−10</button>
+                  <input type="number" id="inp-z" class="input-num" min="-5000" max="5000" step="1">
+                  <button type="button" class="btn btn-step" data-step-target="z" data-step="10" aria-label="奥の位置を10mm増やす">＋10</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-heading">向き・複製・削除</div>
+            <div class="btn-grid-2">
+              <button type="button" id="btn-rotate-xz" class="btn btn-secondary">🔄 向きを変える</button>
+              <button type="button" id="btn-stand-lay" class="btn btn-secondary">📐 立てる／寝かせる</button>
+              <button type="button" id="btn-duplicate" class="btn btn-secondary">📋 複製する</button>
+              <button type="button" id="btn-delete" class="btn btn-danger">🗑️ 削除する</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 設計データの書き出し・読み込み -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">設計データの保存・受け渡し</h2>
+            <span class="auto-save-note">自動保存オン</span>
+          </div>
+          <p class="helper-text">設計は自動でこのブラウザに保存され、次に開いたときは続きから始まります。別のパソコンで続けるときや先生に提出するときは「ファイルに保存」を使ってください。</p>
+          <div class="btn-grid-2 file-io-row">
+            <button type="button" id="btn-save-file" class="btn btn-secondary">💾 ファイルに保存</button>
+            <button type="button" id="btn-open-file" class="btn btn-secondary">📁 ファイルを開く</button>
+          </div>
+          <input type="file" id="file-open-input" accept=".json,application/json,text/plain" hidden>
+          <div class="btn-grid-2">
+            <button type="button" id="btn-copy-data" class="btn btn-secondary">📋 設計データをコピー</button>
+            <button type="button" id="btn-toggle-io" class="btn btn-secondary" aria-expanded="false">📂 貼り付けて読み込む</button>
+          </div>
+
+          <div id="io-panel" class="io-panel" hidden>
+            <label for="io-textarea" class="field-label" id="io-label">設計データ（文字データ）</label>
+            <textarea id="io-textarea" class="io-textarea" rows="4" placeholder="ここに設計データを貼り付けて「読み込む」を押してください"></textarea>
+            <div class="io-actions">
+              <button type="button" id="btn-select-all" class="btn btn-secondary">文字をすべて選ぶ</button>
+              <button type="button" id="btn-import-data" class="btn btn-primary">読み込む</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 構造チェック & 部品表と木取り -->
+      <section id="sec-checks" class="pane-checks card-stack" aria-label="構造チェックと木取り">
+        <!-- 構造チェック -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">構造チェック</h2>
+          </div>
+          <p class="disclaimer">※判定は授業で使う目安です。実際の強度を保証するものではありません。</p>
+
+          <div class="check-settings">
+            <div class="setting-field">
+              <label for="sel-wood-e" class="field-label">木の種類（かたさ）</label>
+              <select id="sel-wood-e" class="input-select">
+                <option value="7500">すぎ（7,500 N/mm²）</option>
+                <option value="9000" selected>SPF・ひのき（9,000 N/mm²）</option>
+                <option value="12000">ラワン合板・かため（12,000 N/mm²）</option>
+              </select>
+            </div>
+            <div class="setting-field">
+              <label for="inp-load-kg" class="field-label">棚にのせる重さ（kg）</label>
+              <div class="stepper-ctrl stepper-ctrl-compact">
+                <button type="button" id="btn-load-minus" class="btn btn-step" aria-label="重さを1kg減らす">−1</button>
+                <input type="number" id="inp-load-kg" class="input-num" inputmode="numeric" min="1" max="200" step="1" value="5">
+                <button type="button" id="btn-load-plus" class="btn btn-step" aria-label="重さを1kg増やす">＋1</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="check-list" class="check-list"></div>
+
+          <div class="push-test-box">
+            <button type="button" id="btn-push-test" class="btn btn-accent btn-block">
+              👉 横から押してみる（2.4秒ゆがみチェック）
+            </button>
+          </div>
+        </div>
+
+        <!-- 部品表と木取り -->
+        <div id="sec-cutting" class="card">
+          <div class="card-header">
+            <h2 class="card-title">部品表と木取り図</h2>
+          </div>
+
+          <div class="sub-heading">部品表（長い辺＝長さ、短い辺＝厚さ）</div>
+          <div class="table-wrap">
+            <table class="parts-table">
+              <thead>
+                <tr>
+                  <th scope="col">部品の名前</th>
+                  <th scope="col" class="num-col">長さ</th>
+                  <th scope="col" class="num-col">幅</th>
+                  <th scope="col" class="num-col">厚さ</th>
+                </tr>
+              </thead>
+              <tbody id="parts-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="sub-heading">材料の板の大きさ（mm）</div>
+          <div class="stock-settings">
+            <div class="setting-field">
+              <label for="inp-stock-w" class="field-label">材料の幅</label>
+              <input type="number" id="inp-stock-w" class="input-num" inputmode="numeric" min="10" max="3000" step="1" value="210">
+            </div>
+            <div class="setting-field">
+              <label for="inp-stock-l" class="field-label">材料の長さ</label>
+              <input type="number" id="inp-stock-l" class="input-num" inputmode="numeric" min="50" max="5000" step="1" value="910">
+            </div>
+          </div>
+          <div class="preset-chips" aria-label="よく使う材料サイズの例">
+            <button type="button" class="btn btn-chip-sm" data-stock-w="210" data-stock-l="910">210×910</button>
+            <button type="button" class="btn btn-chip-sm" data-stock-w="150" data-stock-l="910">150×910</button>
+            <button type="button" class="btn btn-chip-sm" data-stock-w="300" data-stock-l="910">300×910</button>
+            <button type="button" class="btn btn-chip-sm" data-stock-w="210" data-stock-l="1820">210×1820</button>
+          </div>
+
+          <div id="oversize-alert" class="oversize-alert" hidden role="alert"></div>
+
+          <div id="cutting-summary" class="cutting-summary"></div>
+
+          <div class="cutting-note">※のこぎりの切りしろ（1部品につき3mm）を足して計算しています。色のついた部分が使う部品、斜線・うすい部分が余り（端材）です。</div>
+          <div id="cutting-diagrams" class="cutting-diagrams"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
