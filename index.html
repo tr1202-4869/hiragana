@@ -2,234 +2,3233 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>学習教材アプリ集（オフライン単一HTML）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ひらがな・漢字の書き順なぞりボード</title>
 <style>
   :root {
-    --bg: #f4f6fb;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --accent-db: #2563eb;
-    --accent-maze: #059669;
-    --accent-slice: #7c3aed;
-    --accent-ux: #d97706;
-    --accent-pi: #0891b2;
-    --accent-kakijun: #e11d48;
-    --accent-unit: #4f46e5;
+    --bg: #FFFDF7;
+    --panel: #FFFFFF;
+    --panel-soft: #FFF7E8;
+    --border: #E8DEC8;
+    --ink: #1F2937;
+    --ink-soft: #5B6472;
+    --accent: #E53935;
+    --accent-soft: #FDECEC;
+    --primary: #2563EB;
+    --primary-soft: #EFF6FF;
+    --tome: #2563EB;
+    --hane: #EA580C;
+    --harai: #059669;
+    --ok: #16A34A;
+    --warn: #D97706;
+    --shadow: 0 4px 14px rgba(60, 42, 20, 0.08);
+    --radius: 16px;
+    --font-kyokasho: "UD Digi Kyokasho N-R", "UD Digi Kyokasho NK-R", "Yu Kyokasho", "YuKyokasho", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Meiryo", sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Meiryo", "Yu Gothic", system-ui, -apple-system, sans-serif;
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
     background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    min-height: 100vh;
-    padding: 32px 20px;
+    color: var(--ink);
+    font-family: var(--font-kyokasho);
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.5;
   }
-  .container {
-    max-width: 1080px;
-    margin: 0 auto;
+
+  button, input, select {
+    font-family: inherit;
+    color: inherit;
   }
-  header {
-    text-align: center;
-    margin-bottom: 36px;
-  }
-  header h1 {
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    margin-bottom: 8px;
-  }
-  header p {
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
+
+  /* Header */
+  .app-header {
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    background: #FFFFFF;
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    flex-wrap: wrap;
   }
-  .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
-  }
-  .badge {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    color: #fff;
-    align-self: flex-start;
-  }
-  .badge-db { background: var(--accent-db); }
-  .badge-maze { background: var(--accent-maze); }
-  .badge-slice { background: var(--accent-slice); }
-  .badge-ux { background: var(--accent-ux); }
-  .badge-pi { background: var(--accent-pi); }
-  .badge-kakijun { background: var(--accent-kakijun); }
-  .badge-unit { background: var(--accent-unit); }
-  .card h2 {
+
+  .app-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 1.25rem;
-  }
-  .card p {
-    color: var(--muted);
-    font-size: 0.92rem;
-    flex: 1;
-  }
-  .features {
-    list-style: none;
-    font-size: 0.86rem;
-    color: #334155;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .features li::before {
-    content: "✓ ";
     font-weight: 700;
-    color: #0f766e;
+    margin: 0;
+    color: #B91C1C;
   }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 46px;
-    border-radius: 10px;
-    text-decoration: none;
-    color: #fff;
+    gap: 6px;
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    font-size: 0.98rem;
     font-weight: 700;
-    font-size: 0.95rem;
-    margin-top: 6px;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    user-select: none;
   }
-  .btn-db { background: var(--accent-db); }
-  .btn-maze { background: var(--accent-maze); }
-  .btn-slice { background: var(--accent-slice); }
-  .btn-ux { background: var(--accent-ux); }
-  .btn-pi { background: var(--accent-pi); }
-  .btn-kakijun { background: var(--accent-kakijun); }
-  .btn-unit { background: var(--accent-unit); }
-  .btn:hover { opacity: 0.92; }
-  footer {
-    text-align: center;
-    margin-top: 40px;
+
+  .btn:hover { background: var(--panel-soft); }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: #1D4ED8; }
+
+  .btn-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .btn-accent:hover { background: #C62828; }
+
+  .btn-ok {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #FFFFFF;
+  }
+  .btn-ok:hover { background: #15803D; }
+
+  .btn-toggle.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Main Layout */
+  .app-main {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 18px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .app-main {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px;
+  }
+
+  /* Selector Panel */
+  .cat-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .cat-tab {
+    min-height: 44px;
+    padding: 6px 6px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #FFFDF9;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .cat-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .cat-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    background: rgba(0, 0, 0, 0.12);
+  }
+
+  .cat-tab.active .cat-badge {
+    background: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+  }
+
+  .row-filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .row-pill {
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .row-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+
+  .char-tile {
+    position: relative;
+    min-height: 58px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    font-size: 1.55rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 2px;
+    transition: border-color 0.12s, background 0.12s;
+  }
+
+  .char-tile:hover { background: var(--panel-soft); }
+
+  .char-tile.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #991B1B;
+  }
+
+  .tile-strokes {
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .tile-status {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 0.72rem;
+    line-height: 1;
+  }
+
+  .tile-weak {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 900;
+  }
+
+  .selector-summary {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1.5px dashed var(--border);
     font-size: 0.84rem;
-    color: var(--muted);
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Board Panel */
+  .board-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .char-info-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--panel-soft);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+
+  .char-info-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .char-big-badge {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+  }
+
+  .char-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .char-yomi {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .char-words {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .stage-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stage-btn {
+    min-height: 48px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .stage-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .stage-btn.cleared::after {
+    content: "★";
+    color: #F59E0B;
+    font-size: 1rem;
+  }
+
+  /* Feedback Banner */
+  .feedback-bar {
+    min-height: 52px;
+    border-radius: 14px;
+    border: 2px solid #BFDBFE;
+    background: #EFF6FF;
+    color: #1E3A8A;
+    padding: 10px 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .feedback-bar.warn {
+    border-color: #FCD34D;
+    background: #FFFBEB;
+    color: #92400E;
+  }
+
+  .feedback-bar.ok {
+    border-color: #86EFAC;
+    background: #F0FDF4;
+    color: #166534;
+  }
+
+  .stroke-progress-pill {
+    white-space: nowrap;
+    background: #FFFFFF;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.88rem;
+  }
+
+  /* Canvas Stage */
+  .canvas-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .canvas-frame {
+    position: relative;
+    width: 390px;
+    height: 390px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #FFFFFF;
+    border: 4px solid #D4B996;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 2px #F5EBDD, 0 8px 20px rgba(60, 42, 20, 0.1);
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .canvas-frame.size-large {
+    width: 480px;
+    height: 480px;
+  }
+
+  #board-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  /* Hanamaru Celebration Overlay */
+  .hanamaru-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 253, 247, 0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    text-align: center;
+    z-index: 10;
+    animation: popIn 0.28s ease-out;
+  }
+
+  .hanamaru-overlay.show {
+    display: flex;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .hanamaru-svg {
+    width: 150px;
+    height: 150px;
+  }
+
+  .hanamaru-msg {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #C62828;
+  }
+
+  .hanamaru-sub {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .hanamaru-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  /* Legend for Tome / Hane / Harai */
+  .ending-legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+  }
+
+  .legend-tome { color: var(--tome); border-color: #BFDBFE; background: #EFF6FF; }
+  .legend-hane { color: var(--hane); border-color: #FED7AA; background: #FFF7ED; }
+  .legend-harai { color: var(--harai); border-color: #A7F3D0; background: #ECFDF5; }
+
+  /* Control Rows */
+  .controls-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .control-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .speed-group {
+    display: inline-flex;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+
+  .speed-btn {
+    min-height: 46px;
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .speed-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  /* Presentation Mode (F-23) */
+  body.presentation-mode .app-header {
+    background: #1B4332;
+    border-bottom-color: #2D6A4F;
+    color: #FFFFFF;
+  }
+
+  body.presentation-mode .app-title { color: #FFFFFF; }
+  body.presentation-mode .selector-panel { display: none; }
+  body.presentation-mode .app-main {
+    grid-template-columns: 1fr;
+    max-width: 960px;
+  }
+
+  body.presentation-mode .canvas-frame,
+  body.presentation-mode .canvas-frame.size-large {
+    width: min(64vh, 88vw);
+    height: min(64vh, 88vw);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .input-field {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+
+  .picker-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #FFFDF9;
+  }
+
+  .picker-char {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .picker-char.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .code-output {
+    background: #F8FAFC;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    word-break: break-all;
+    font-size: 0.88rem;
+  }
+
+  /* Print Worksheet (F-24) */
+  #print-sheet {
+    display: none;
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .app-header, .app-main, .modal-backdrop { display: none !important; }
+    #print-sheet {
+      display: block !important;
+      padding: 6mm;
+      color: #000000;
+    }
+    .print-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #333;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .print-title { font-size: 18pt; font-weight: 700; }
+    .print-name { font-size: 12pt; }
+    .print-row {
+      page-break-inside: avoid;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed #CCC;
+      padding-bottom: 10px;
+    }
+    .print-row-meta {
+      font-size: 11pt;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .print-boxes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .print-box {
+      border: 1.5px solid #333;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .print-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
   }
 </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>学習教材アプリ集</h1>
-      <p>各アプリは単一HTMLファイルで完結しており、外部通信なし・完全オフラインで動作します。</p>
-    </header>
-    <main class="grid">
-      <section class="card">
-        <span class="badge badge-db">中学校 技術・情報の技術</span>
-        <h2>📚 データベース検索体験（図書館の本）</h2>
-        <p>架空の蔵書200冊と貸出記録400件を使い、条件検索・並べ替え・集計・表記ゆれ・表の結合・個人情報の扱いを体験する教材です。</p>
-        <ul class="features">
-          <li>AND/OR条件・並べ替え・棒グラフ集計</li>
-          <li>紙のカード（線形探索）との確認件数比較</li>
-          <li>検索課題・あいまい依頼・表記ゆれ・表の結合</li>
-          <li>教員用データ編集・CSV読込・課題コード共有</li>
-        </ul>
-        <a class="btn btn-db" href="./database-library.html">アプリを開く</a>
-      </section>
 
-      <section class="card">
-        <span class="badge badge-maze">小・中学校 プログラミング</span>
-        <h2>🤖 ロボット迷路 最小手数パズル</h2>
-        <p>命令ブロックを並べて少ないブロック数でゴールを目指すパズル。順次・反復・関数・分岐を段階別30面で学びます。</p>
-        <ul class="features">
-          <li>全30面（順次・反復・関数・複数迷路の分岐）</li>
-          <li>1つずつ実行（デバッグ）＆失敗箇所の強調表示</li>
-          <li>模範例・ペアとの比較＆小学生向けひらがな切替</li>
-          <li>教員用ステージ作成・URL共有・PNG画像保存</li>
-        </ul>
-        <a class="btn btn-maze" href="./robot-maze.html">アプリを開く</a>
-      </section>
-
-      <section class="card">
-        <span class="badge badge-slice">小6・中学校 数学（空間図形）</span>
-        <h2>🧊 立体スライス（切断面）ビューアー</h2>
-        <p>立方体や円柱などの立体を平面で切断し、切り口の形を3Dと正面図で観察・判定する教材です。</p>
-        <ul class="features">
-          <li>7種の立体（立方体・直方体・正四角錐・三角柱・円柱・円錐・球）</li>
-          <li>スライダー切断・3点指定切断・切り離し表示</li>
-          <li>2D正面図（辺の長さ・角度）＆形の自動判定</li>
-          <li>予想クイズ・できる形一覧・JSON連携</li>
-        </ul>
-        <a class="btn btn-slice" href="./solid-slice.html">アプリを開く</a>
-      </section>
-
-      <section class="card">
-        <span class="badge badge-ux">中学校 技術・情報デザイン</span>
-        <h2>📱 使いやすさテスト 画面デザイン比較</h2>
-        <p>同じ目的のA・B画面で操作時間・間違い回数・タップ数を計測し、データから使いやすさの原則を見つけて画面を改善・再テストする教材です。</p>
-        <ul class="features">
-          <li>3題材（特別教室予約・給食おかわり・券売機）＆順番自動振分</li>
-          <li>0.1秒単位の自動計測＆タップ軌跡の再生プレイヤー</li>
-          <li>ドラッグ＆プロパティ編集による画面改善と再テスト比較</li>
-          <li>教員用の学級JSON集計・分布グラフ・オリジナル題材作成</li>
-        </ul>
-        <a class="btn btn-ux" href="./usability-test.html">アプリを開く</a>
-      </section>
-
-      <section class="card">
-        <span class="badge badge-pi">中学校 技術・数学</span>
-        <h2>🎯 乱数シミュレーション 円周率を点で求める</h2>
-        <p>正方形の中にランダムに点を打ち、円の中に入った点の割合から円周率や池の面積を推定するモンテカルロ法体験教材です。</p>
-        <ul class="features">
-          <li>1〜10万点までの高速描画（全円／4分の1円切替・●と×区別）</li>
-          <li>収束グラフ（通常／対数目盛り）・やり直し比較・点クリック判定</li>
-          <li>シード付き疑似乱数・ヒストグラム・フローチャート＆ブロック連動</li>
-          <li>発展：不定形な池の面積推定・1万点精度の予想と確認</li>
-        </ul>
-        <a class="btn btn-pi" href="./monte-carlo-pi.html">アプリを開く</a>
-      </section>
-
-      <section class="card">
-        <span class="badge badge-kakijun">小学校 1〜3年 国語</span>
-        <h2>✏️ ひらがな・漢字の書き順なぞりボード</h2>
-        <p>ひらがな・カタカナ・1〜3年の漢字（計166字）のお手本アニメーションを見て、指やタッチペンでなぞりながら書き順や「とめ・はね・はらい」を学ぶ教材です。</p>
-        <ul class="features">
-          <li>一画ずつの書き順アニメ（再生・1画送り・3段階速度）</li>
-          <li>なぞる／うすいお手本／みないでかく の3段階＆花丸表示</li>
-          <li>書き順・向き・位置ずれ・とめ/はね/はらいのリアルタイム案内</li>
-          <li>苦手な文字の自動収集・こくばんモード・練習セット共有・A4印刷</li>
-        </ul>
-        <a class="btn btn-kakijun" href="./kakijun-board.html">アプリを開く</a>
-      </section>
-
-      <section class="card">
-        <span class="badge badge-unit">小学校 3〜5年 算数（教員向け）</span>
-        <h2>📐 単位量あたりの大きさ 図で考えるプリント作成</h2>
-        <p>マス目・テープ図・線分図・2本の数直線を使った問題用紙と赤字解答用紙を、毎回異なる数値で自動生成・印刷できるプリント作成ツールです。</p>
-        <ul class="features">
-          <li>型A/B/C・整数/小数（厳密計算）・5種の場面設定に対応</li>
-          <li>図を見て立式・図をかき入れ・図を選ぶ・図をかえるの4形式</li>
-          <li>A4/B5（縦・横）印刷＆プリント番号（UR1-...）で完全再現</li>
-          <li>設定の保存（プリセット）＆Word（.docx）書き出し対応</li>
-        </ul>
-        <a class="btn btn-unit" href="./unit-rate-print.html">アプリを開く</a>
-      </section>
-    </main>
-    <footer>
-      Chromebook・iPad・Windows端末・電子黒板対応（外部ライブラリ・通信なし）
-    </footer>
+<header class="app-header">
+  <h1 class="app-title">✏️ かきじゅん なぞりボード</h1>
+  <div class="header-actions">
+    <button id="btn-presentation" class="btn" type="button">📺 こくばんモード</button>
+    <button id="btn-teacher" class="btn" type="button">👩‍🏫 せんせいセット</button>
+    <button id="btn-print" class="btn" type="button">🖨️ いんさつ</button>
   </div>
+</header>
+
+<main class="app-main">
+  <!-- Left Panel: Character Selector -->
+  <section class="card selector-panel" aria-label="もじをえらぶ">
+    <div id="cat-tabs" class="cat-tabs">
+      <button class="cat-tab active" data-cat="hira" type="button">ひらがな</button>
+      <button class="cat-tab" data-cat="kata" type="button">カタカナ</button>
+      <button class="cat-tab" data-cat="k1" type="button">1ねん</button>
+      <button class="cat-tab" data-cat="k2" type="button">2ねん</button>
+      <button class="cat-tab" data-cat="k3" type="button">3ねん</button>
+      <button class="cat-tab" data-cat="weak" type="button">にがて <span id="weak-count" class="cat-badge">0</span></button>
+      <button id="tab-set" class="cat-tab" data-cat="set" type="button" style="grid-column: span 3; display: none;">📌 <span id="tab-set-title">せんせいセット</span> <span id="set-count" class="cat-badge">0</span></button>
+    </div>
+
+    <div id="row-filters" class="row-filters"></div>
+    <div id="char-grid" class="char-grid"></div>
+
+    <div class="selector-summary">
+      <span id="progress-summary">できた もじ：0 / 0</span>
+      <button id="btn-reset-progress" class="row-pill" type="button" title="きろくを けす">きろく リセット</button>
+    </div>
+  </section>
+
+  <!-- Right Panel: Practice Board -->
+  <section class="card board-panel" aria-label="なぞりボード">
+    <div class="char-info-bar">
+      <div class="char-info-left">
+        <div id="info-char" class="char-big-badge">あ</div>
+        <div class="char-meta">
+          <div id="info-yomi" class="char-yomi">よみ：あ（3かく）</div>
+          <div id="info-words" class="char-words">ことば：あさ・あり・あめ</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btn-speak" class="btn" type="button">🔊 よみあげる</button>
+        <button id="btn-prev-char" class="btn" type="button" title="まえのもじ">◀ まえ</button>
+        <button id="btn-next-char" class="btn" type="button" title="つぎのもじ">つぎ ▶</button>
+      </div>
+    </div>
+
+    <div class="stage-bar" role="tablist" aria-label="れんしゅう だんかい">
+      <button id="stage-1" class="stage-btn active" data-stage="1" type="button">① なぞる</button>
+      <button id="stage-2" class="stage-btn" data-stage="2" type="button">② うすい おてほん</button>
+      <button id="stage-3" class="stage-btn" data-stage="3" type="button">③ みないで かく</button>
+    </div>
+
+    <div id="feedback-bar" class="feedback-bar">
+      <span id="feedback-text">1かくめの まるから なぞってみよう！</span>
+      <span id="stroke-progress" class="stroke-progress-pill">0 / 3 かく</span>
+    </div>
+
+    <div class="canvas-area">
+      <div id="canvas-frame" class="canvas-frame">
+        <canvas id="board-canvas" width="780" height="780"></canvas>
+        <div id="hanamaru-overlay" class="hanamaru-overlay">
+          <svg class="hanamaru-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <path d="M100,20 C115,5 135,15 132,34 C152,25 168,42 156,60 C178,62 184,85 166,98 C184,112 176,136 155,138 C166,158 148,175 130,164 C132,185 110,192 98,176 C84,192 62,184 66,164 C46,174 30,156 42,138 C20,136 14,112 32,98 C14,84 22,60 44,60 C32,40 50,24 68,34 C66,14 88,6 100,20 Z" fill="none" stroke="#E53935" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100,52 C126,52 146,72 146,98 C146,126 124,146 98,146 C72,146 54,126 54,100 C54,78 72,62 94,62 C114,62 128,76 128,96 C128,114 114,128 96,128 C82,128 72,118 72,104 C72,92 82,84 94,84" fill="none" stroke="#E53935" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <div id="hanamaru-msg" class="hanamaru-msg">よく できました！ はなまる！</div>
+          <div id="hanamaru-sub" class="hanamaru-sub">かきじゅん ばっちりだね！</div>
+          <div class="hanamaru-actions">
+            <button id="btn-retry-stage" class="btn" type="button">🔄 もういちど</button>
+            <button id="btn-next-stage" class="btn btn-ok" type="button">⭐ つぎの だんかいへ</button>
+            <button id="btn-celebrate-next" class="btn btn-primary" type="button">➡ つぎの もじへ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ending-legend" class="ending-legend">
+        <span class="legend-item legend-tome">● とめ（ぴたっと とまる）</span>
+        <span class="legend-item legend-hane">⤴ はね（きゅっと はねる）</span>
+        <span class="legend-item legend-harai">↘ はらい（すっと はらう）</span>
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-row">
+        <button id="btn-play" class="btn btn-primary" type="button">▶ おてほんを みる</button>
+        <button id="btn-step-back" class="btn" type="button">◀ 1かくもどる</button>
+        <button id="btn-step-fwd" class="btn" type="button">1かくすすむ ▶</button>
+        <div class="speed-group" role="group" aria-label="はやさ">
+          <button class="speed-btn" data-speed="0.55" type="button">🐢 ゆっくり</button>
+          <button class="speed-btn active" data-speed="1" type="button">🚶 ふつう</button>
+          <button class="speed-btn" data-speed="1.7" type="button">🐇 はやい</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <button id="btn-undo" class="btn" type="button">↩ 1かく けす</button>
+        <button id="btn-clear" class="btn" type="button">🗑️ ぜんぶ けす</button>
+        <button id="btn-toggle-endings" class="btn btn-toggle active" type="button">●⤴↘ とめ・はね・はらい</button>
+        <button id="btn-toggle-grid" class="btn btn-toggle active" type="button">╋ じゅうじせん</button>
+        <button id="btn-toggle-size" class="btn btn-toggle" type="button">🔍 おおきめ</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Teacher Set Modal (F-22) -->
+<div id="teacher-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="teacher-modal-title" class="modal-title">👩‍🏫 せんせい れんしゅうセット</h2>
+      <button id="btn-close-teacher" class="btn" type="button">✕ とじる</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div>
+        <label for="set-title-input" style="font-weight:700; display:block; margin-bottom:4px;">セットの なまえ</label>
+        <input id="set-title-input" class="input-field" type="text" value="きょうの れんしゅう" placeholder="れい：きょうの かんじ">
+      </div>
+
+      <div>
+        <div style="font-weight:700; margin-bottom:6px;">もじを えらぶ（<span id="picker-selected-count">0</span>もじ えらびました）</div>
+        <div id="picker-cat-bar" class="row-filters">
+          <button class="row-pill active" data-pcat="hira" type="button">ひらがな</button>
+          <button class="row-pill" data-pcat="kata" type="button">カタカナ</button>
+          <button class="row-pill" data-pcat="k1" type="button">1ねん</button>
+          <button class="row-pill" data-pcat="k2" type="button">2ねん</button>
+          <button class="row-pill" data-pcat="k3" type="button">3ねん</button>
+        </div>
+        <div id="picker-grid" class="picker-grid"></div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btn-apply-set" class="btn btn-primary" type="button">📌 このセットで れんしゅう</button>
+        <button id="btn-clear-set" class="btn" type="button">えらびなおす</button>
+      </div>
+
+      <div id="set-share-box" class="code-output" style="display:none;">
+        <div style="font-weight:700; margin-bottom:4px;">くばる コード / URLハッシュ</div>
+        <div id="set-code-text" style="margin-bottom:8px;"></div>
+        <button id="btn-copy-code" class="btn" type="button">📋 コピーする</button>
+      </div>
+
+      <div style="border-top: 1.5px dashed var(--border); padding-top: 10px;">
+        <label for="set-import-input" style="font-weight:700; display:block; margin-bottom:4px;">せんせいの コードを よみこむ</label>
+        <div style="display:flex; gap:8px;">
+          <input id="set-import-input" class="input-field" type="text" placeholder="コードを はりつけてね">
+          <button id="btn-import-set" class="btn btn-ok" type="button">よみこむ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Print Modal (F-24) -->
+<div id="print-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-header">
+      <h2 id="print-modal-title" class="modal-title">🖨️ れんしゅうプリント いんさつ</h2>
+      <button id="btn-close-print" class="btn" type="button">✕ とじる</button>
+    </div>
+    <p style="margin-top:0; color:var(--ink-soft);">A4サイズで かきじゅんつき れんしゅうプリントを つくります。</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button id="btn-print-current" class="btn btn-primary" type="button">📄 いまの もじ（1もじ）を いんさつ</button>
+      <button id="btn-print-set" class="btn btn-ok" type="button" style="display:none;">📚 せんせいセット ぜんぶを いんさつ</button>
+      <button id="btn-print-weak" class="btn" type="button" style="display:none;">💪 にがてな もじを いんさつ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden Print Sheet (Rendered for @media print) -->
+<div id="print-sheet"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  // =========================================================================
+  // 1. STROKE-ORDER DATASET (0..100 normalized coordinate space)
+  //    Textbook-accurate stroke order for:
+  //    - All 46 basic Hiragana + 4 representative dakuten/handakuten (50)
+  //    - All 46 basic Katakana (46)
+  //    - 41 Grade-1 Kanji, 17 Grade-2 Kanji, 12 Grade-3 Kanji
+  // =========================================================================
+  function s(pts, end, dir) {
+    return { pts: pts, end: end || 'tome', dir: dir || '' };
+  }
+  function ch(c, cat, row, yomi, words, strokes) {
+    return { char: c, cat: cat, row: row, yomi: yomi, words: words, strokes: strokes };
+  }
+
+  const CHAR_DATA = [
+    // ================= HIRAGANA (46 basic + 4 dakuten/handakuten = 50) =================
+    // あ行
+    ch('あ','hira','あ行','あ','あさ・あり・あめ',[
+      s([[24,25],[48,23],[70,21]],'tome','よこに まっすぐ'),
+      s([[46,12],[44,42],[44,68],[48,84]],'tome','たてに すこし まるく'),
+      s([[64,37],[55,58],[42,74],[28,78],[22,70],[25,56],[38,44],[58,41],[76,47],[83,61],[76,76],[58,84]],'harai','ののじに ぐるっと はらう')
+    ]),
+    ch('い','hira','あ行','い','いぬ・いし・いちご',[
+      s([[26,24],[25,50],[29,72],[37,79],[45,69]],'hane','ひだりから まるく はねる'),
+      s([[66,28],[74,46],[78,66]],'tome','みぎを みじかく とめる')
+    ]),
+    ch('う','hira','あ行','う','うみ・うさぎ・うた',[
+      s([[38,16],[52,22],[62,25]],'tome','うえの てん'),
+      s([[28,44],[48,37],[66,39],[75,50],[70,68],[54,82],[38,87]],'harai','まるく まわして はらう')
+    ]),
+    ch('え','hira','あ行','え','えんぴつ・えほん',[
+      s([[38,16],[52,22],[60,25]],'tome','うえの てん'),
+      s([[24,42],[50,38],[68,36],[48,56],[26,78],[44,62],[56,64],[62,76],[74,79],[84,76]],'tome','おりかえして みぎへ とめる')
+    ]),
+    ch('お','hira','あ行','お','おにぎり・おと',[
+      s([[22,30],[44,28],[60,26]],'tome','みじかい よこ'),
+      s([[41,14],[41,46],[41,70],[35,79],[24,77],[21,67],[30,54],[50,46],[72,49],[81,62],[75,78],[60,85]],'harai','たてから ぐるっと まわして はらう'),
+      s([[68,24],[78,31],[84,37]],'tome','みぎうえの てん')
+    ]),
+
+    // か行
+    ch('か','hira','か行','か','かさ・かめ・かぜ',[
+      s([[20,38],[42,34],[56,35],[57,54],[52,74],[44,80],[36,72]],'hane','よこから おれて はねる'),
+      s([[41,16],[36,44],[28,68],[22,82]],'harai','ななめに すっと はらう'),
+      s([[68,28],[78,40],[85,54]],'tome','みぎの てん')
+    ]),
+    ch('き','hira','か行','き','きつね・きいろ',[
+      s([[24,28],[50,25],[74,22]],'tome','うえの よこ'),
+      s([[26,46],[52,43],[76,40]],'tome','したの よこ'),
+      s([[44,14],[52,38],[62,62],[52,60]],'hane','ななめに おりて はねる'),
+      s([[28,68],[34,80],[52,85],[70,82]],'tome','したの まるい せん')
+    ]),
+    ch('く','hira','か行','く','くも・くるま・くつ',[
+      s([[64,16],[44,36],[32,49],[48,66],[68,85]],'tome','くのじに おって とめる')
+    ]),
+    ch('け','hira','か行','け','けしごむ・けむし',[
+      s([[24,20],[22,48],[24,74],[32,66]],'hane','ひだりたてから はねる'),
+      s([[46,36],[66,34],[82,32]],'tome','みぎの よこ'),
+      s([[66,18],[67,48],[63,70],[54,84]],'harai','みぎたてを すっと はらう')
+    ]),
+    ch('こ','hira','か行','こ','こま・ことり',[
+      s([[28,28],[52,26],[70,29],[60,36]],'hane','うえの せんから はねる'),
+      s([[24,64],[32,77],[54,81],[76,78]],'tome','したの まるい せん')
+    ]),
+
+    // さ行
+    ch('さ','hira','さ行','さ','さくら・さかな',[
+      s([[22,34],[50,31],[76,27]],'tome','よこの せん'),
+      s([[44,15],[54,40],[66,62],[54,60]],'hane','ななめに おりて はねる'),
+      s([[28,67],[35,80],[54,85],[72,82]],'tome','したの まるい せん')
+    ]),
+    ch('し','hira','さ行','し','しか・しろ・しお',[
+      s([[34,16],[33,52],[36,74],[48,83],[66,78],[80,64]],'harai','たてから みぎへ まるく はらう')
+    ]),
+    ch('す','hira','さ行','す','すいか・すずめ',[
+      s([[20,28],[52,26],[82,24]],'tome','よこに まっすぐ'),
+      s([[58,12],[58,42],[56,56],[46,61],[38,54],[42,44],[52,43],[59,52],[57,72],[44,86]],'harai','むすびを つくって はらう')
+    ]),
+    ch('せ','hira','さ行','せ','せみ・せんせい',[
+      s([[18,42],[50,38],[82,35]],'tome','よこの せん'),
+      s([[66,18],[66,44],[62,58],[54,54]],'harai','みぎの たてを はらう'),
+      s([[35,20],[35,58],[40,76],[56,81],[76,79]],'tome','ひだりたてから みぎへ とめる')
+    ]),
+    ch('そ','hira','さ行','そ','そら・そり',[
+      s([[32,20],[56,18],[68,17],[46,34],[24,49],[52,46],[78,44],[56,54],[46,68],[50,80],[68,85]],'tome','ひとふでで そ を かく')
+    ]),
+
+    // た行
+    ch('た','hira','た行','た','たいこ・たまご',[
+      s([[18,32],[38,30],[54,28]],'tome','みじかい よこ'),
+      s([[38,14],[34,46],[28,74],[24,84]],'tome','ななめの たて'),
+      s([[54,48],[68,46],[80,46]],'tome','みぎうえの よこ'),
+      s([[52,70],[62,80],[76,81],[84,79]],'tome','みぎしたの カーブ')
+    ]),
+    ch('ち','hira','た行','ち','ちず・ちから',[
+      s([[22,30],[50,28],[74,25]],'tome','よこの せん'),
+      s([[46,14],[41,38],[36,56],[52,49],[70,51],[79,63],[72,78],[50,86]],'harai','たてから おおきく まわして はらう')
+    ]),
+    ch('つ','hira','た行','つ','つき・つみき',[
+      s([[18,40],[42,30],[68,31],[82,46],[76,68],[54,81],[36,84]],'harai','おおきく まるく はらう')
+    ]),
+    ch('て','hira','た行','て','てがみ・てんき',[
+      s([[20,28],[52,24],[78,22],[56,36],[44,54],[46,72],[60,82],[76,83]],'tome','よこから まるく まげて とめる')
+    ]),
+    ch('と','hira','た行','と','とけい・とり',[
+      s([[36,16],[42,36],[48,50]],'tome','うえから ななめに'),
+      s([[74,34],[54,44],[36,58],[34,74],[48,83],[76,81]],'tome','みぎから ひだりしたへ まるく')
+    ]),
+
+    // な行
+    ch('な','hira','な行','な','なつ・なす・なみ',[
+      s([[18,30],[38,28],[52,26]],'tome','みじかい よこ'),
+      s([[38,14],[32,42],[24,66]],'tome','ななめに おりる'),
+      s([[62,28],[74,35],[82,42]],'tome','みぎうえの てん'),
+      s([[62,48],[63,68],[60,81],[48,84],[38,78],[42,68],[56,67],[72,72],[82,78]],'tome','したで くるっと むすぶ')
+    ]),
+    ch('に','hira','な行','に','にじ・にんじん',[
+      s([[24,20],[22,48],[25,76],[33,68]],'hane','ひだりたてから はねる'),
+      s([[48,34],[64,32],[78,33]],'tome','みぎうえの よこ'),
+      s([[46,66],[56,78],[72,80],[82,78]],'tome','みぎしたの カーブ')
+    ]),
+    ch('ぬ','hira','な行','ぬ','ぬりえ・ぬの',[
+      s([[30,22],[32,48],[38,72],[46,80]],'tome','ひだりから まるく'),
+      s([[56,18],[48,46],[34,72],[22,78],[18,68],[28,48],[52,38],[74,44],[82,60],[74,77],[60,80],[52,72],[58,64],[72,68],[84,78]],'tome','おおきく まわして むすぶ')
+    ]),
+    ch('ね','hira','な行','ね','ねこ・ねずみ',[
+      s([[32,14],[32,50],[32,84]],'tome','ひだりの たて'),
+      s([[18,36],[38,32],[24,52],[18,64],[38,44],[62,36],[78,46],[80,66],[72,80],[58,82],[50,74],[56,66],[72,70],[84,78]],'tome','まわして むすんで とめる')
+    ]),
+    ch('の','hira','な行','の','のり・のはら',[
+      s([[52,24],[46,52],[34,72],[22,74],[18,60],[26,38],[46,24],[70,28],[82,48],[76,70],[54,84]],'harai','ぐるっと まわして はらう')
+    ]),
+
+    // は行
+    ch('は','hira','は行','は','はな・はと・はし',[
+      s([[24,18],[22,48],[24,78],[32,70]],'hane','ひだりたてから はねる'),
+      s([[46,34],[66,32],[82,30]],'tome','みぎの よこ'),
+      s([[66,18],[67,56],[65,76],[54,82],[44,76],[46,66],[58,64],[74,70],[84,77]],'tome','みぎたてから むすんで とめる')
+    ]),
+    ch('ひ','hira','は行','ひ','ひこうき・ひまわり',[
+      s([[18,30],[32,26],[38,26],[28,46],[26,68],[38,81],[56,78],[68,60],[72,32],[76,54],[84,72]],'tome','おおきく まるく かいて とめる')
+    ]),
+    ch('ふ','hira','は行','ふ','ふね・ふうせん',[
+      s([[42,16],[52,22],[58,26]],'tome','うえの てん'),
+      s([[42,38],[54,48],[56,66],[48,80],[38,74]],'hane','まんなかを まるく はねる'),
+      s([[24,52],[18,66],[16,76]],'tome','ひだりの てん'),
+      s([[72,50],[82,62],[86,74]],'tome','みぎの てん')
+    ]),
+    ch('へ','hira','は行','へ','へび・へや',[
+      s([[16,60],[30,44],[38,38],[56,52],[74,66],[86,74]],'tome','やまを つくって みぎしたへ')
+    ]),
+    ch('ほ','hira','は行','ほ','ほし・ほん',[
+      s([[22,18],[20,48],[22,78],[30,70]],'hane','ひだりたてから はねる'),
+      s([[44,28],[64,26],[80,25]],'tome','うえの よこ'),
+      s([[44,48],[64,46],[80,45]],'tome','したの よこ'),
+      s([[64,28],[65,60],[63,78],[52,83],[42,77],[45,67],[58,66],[74,71],[84,78]],'tome','たてから むすんで とめる')
+    ]),
+
+    // ま行
+    ch('ま','hira','ま行','ま','まくら・まめ',[
+      s([[24,28],[52,26],[78,24]],'tome','うえの よこ'),
+      s([[26,48],[52,46],[76,44]],'tome','したの よこ'),
+      s([[52,14],[53,58],[50,78],[38,83],[28,76],[32,66],[48,65],[68,70],[82,78]],'tome','たてから むすんで とめる')
+    ]),
+    ch('み','hira','ま行','み','みかん・みず',[
+      s([[26,24],[44,22],[50,23],[44,48],[36,68],[24,74],[18,66],[26,56],[46,54],[70,58],[86,66]],'tome','むすんで みぎへ のばす'),
+      s([[76,38],[72,62],[62,80],[54,88]],'harai','みぎたてを すっと はらう')
+    ]),
+    ch('む','hira','ま行','む','むし・むら',[
+      s([[22,30],[40,28],[54,27]],'tome','みじかい よこ'),
+      s([[38,14],[38,48],[36,64],[26,68],[20,60],[26,50],[36,50],[40,60],[42,76],[56,82],[74,80],[80,70],[76,58]],'hane','むすんで みぎへ はねる'),
+      s([[68,26],[78,34],[84,42]],'tome','みぎうえの てん')
+    ]),
+    ch('め','hira','ま行','め','めだか・めがね',[
+      s([[30,22],[32,48],[38,70],[46,78]],'tome','ひだりから まるく'),
+      s([[58,18],[48,48],[34,72],[22,76],[18,64],[28,44],[52,36],[76,44],[82,62],[72,78],[54,86]],'harai','おおきく まわして はらう')
+    ]),
+    ch('も','hira','ま行','も','もも・もり',[
+      s([[46,14],[42,46],[40,70],[48,83],[66,82],[78,72],[76,56]],'tome','1かくめは たてカーブ！'),
+      s([[24,34],[48,34],[68,32]],'tome','うえの よこ'),
+      s([[24,54],[48,54],[68,52]],'tome','したの よこ')
+    ]),
+
+    // や行
+    ch('や','hira','や行','や','やま・やさい',[
+      s([[18,48],[42,36],[66,34],[80,44],[78,60],[64,68],[54,66]],'harai','まるく かいて はらう'),
+      s([[52,16],[60,24],[66,30]],'tome','2かくめは みぎうえの てん！'),
+      s([[34,20],[42,48],[50,74],[54,86]],'tome','3かくめは ななめ たて')
+    ]),
+    ch('ゆ','hira','や行','ゆ','ゆき・ゆび',[
+      s([[24,24],[22,52],[26,76],[36,56],[52,38],[72,38],[82,52],[76,72],[58,80],[44,78]],'harai','ひだりたてから おおきく まわす'),
+      s([[56,16],[58,50],[54,74],[46,88]],'harai','まんなかを たてに はらう')
+    ]),
+    ch('よ','hira','や行','よ','よる・ヨット',[
+      s([[48,36],[64,34],[78,32]],'tome','1かくめは みじかい よこ！'),
+      s([[48,16],[49,58],[46,78],[34,83],[24,76],[28,66],[44,65],[66,70],[80,78]],'tome','たてから むすんで とめる')
+    ]),
+
+    // ら行
+    ch('ら','hira','ら行','ら','らっぱ・らいおん',[
+      s([[38,16],[52,22],[62,27]],'tome','うえの てん'),
+      s([[34,34],[32,56],[48,46],[68,48],[78,60],[72,76],[50,86]],'harai','たてから まるく はらう')
+    ]),
+    ch('り','hira','ら行','り','りんご・りす',[
+      s([[32,18],[30,46],[33,66],[40,58]],'hane','ひだりを かいて はねる'),
+      s([[66,18],[70,46],[66,70],[54,86]],'harai','みぎを ながく はらう')
+    ]),
+    ch('る','hira','ら行','る','るすばん・るびー',[
+      s([[32,20],[56,18],[66,19],[48,36],[26,56],[48,46],[72,50],[80,66],[70,82],[52,85],[40,78],[44,68],[58,70],[68,78]],'tome','ひとふでで むすんで とめる')
+    ]),
+    ch('れ','hira','ら行','れ','れもん・れんげ',[
+      s([[32,14],[32,50],[32,84]],'tome','ひだりの たて'),
+      s([[18,36],[38,32],[24,54],[18,68],[38,44],[62,36],[74,48],[72,72],[78,82],[86,74]],'harai','おおきく おりて みぎへ はらう')
+    ]),
+    ch('ろ','hira','ら行','ろ','ろけっと・ろうそく',[
+      s([[32,20],[56,18],[66,19],[46,38],[26,56],[50,48],[74,52],[80,68],[66,82],[44,86]],'harai','むすばずに はらう')
+    ]),
+
+    // わ行
+    ch('わ','hira','わ行','わ','わに・わっか',[
+      s([[32,14],[32,50],[32,84]],'tome','ひだりの たて'),
+      s([[18,36],[38,32],[24,54],[18,68],[38,44],[62,36],[78,48],[78,68],[64,82],[48,86]],'harai','まるく まわして はらう')
+    ]),
+    ch('を','hira','わ行','を','ほんを よむ',[
+      s([[22,26],[48,24],[72,22]],'tome','よこの せん'),
+      s([[46,12],[38,36],[28,54],[44,44],[56,48],[58,64]],'tome','hのかたちに かく'),
+      s([[76,46],[52,54],[34,66],[36,80],[56,84],[78,82]],'tome','Cのかたちに とめる')
+    ]),
+    ch('ん','hira','わ行','ん','みかん・ほん',[
+      s([[48,16],[38,44],[24,78],[38,58],[52,52],[58,64],[62,78],[72,82],[84,70]],'harai','ななめから もどって はらう')
+    ]),
+
+    // だくおん・はんだくおん（だいひょう 4もじ）
+    ch('が','hira','だくおん','が','がっこう・がらす',[
+      s([[18,38],[38,34],[52,35],[53,54],[48,74],[40,80],[32,72]],'hane','よこから おれて はねる'),
+      s([[38,16],[33,44],[26,68],[20,82]],'harai','ななめに はらう'),
+      s([[64,30],[74,42],[80,56]],'tome','みぎの てん'),
+      s([[72,16],[78,24]],'tome','だくてん 1'),
+      s([[82,12],[88,20]],'tome','だくてん 2')
+    ]),
+    ch('だ','hira','だくおん','だ','だいこん・だんご',[
+      s([[16,32],[34,30],[48,28]],'tome','みじかい よこ'),
+      s([[34,14],[30,46],[24,74],[20,84]],'tome','ななめの たて'),
+      s([[48,48],[62,46],[74,46]],'tome','みぎうえの よこ'),
+      s([[46,70],[56,80],[70,81],[78,79]],'tome','みぎしたの カーブ'),
+      s([[72,16],[78,24]],'tome','だくてん 1'),
+      s([[82,12],[88,20]],'tome','だくてん 2')
+    ]),
+    ch('ば','hira','だくおん','ば','ばなな・ばす',[
+      s([[20,18],[18,48],[20,78],[28,70]],'hane','ひだりたてから はねる'),
+      s([[40,34],[58,32],[74,30]],'tome','みぎの よこ'),
+      s([[58,18],[59,56],[57,76],[46,82],[38,76],[40,66],[52,64],[68,70],[78,77]],'tome','みぎたてから むすぶ'),
+      s([[76,16],[82,24]],'tome','だくてん 1'),
+      s([[85,12],[91,20]],'tome','だくてん 2')
+    ]),
+    ch('ぱ','hira','だくおん','ぱ','ぱんだ・ぱん',[
+      s([[20,18],[18,48],[20,78],[28,70]],'hane','ひだりたてから はねる'),
+      s([[40,34],[58,32],[74,30]],'tome','みぎの よこ'),
+      s([[58,18],[59,56],[57,76],[46,82],[38,76],[40,66],[52,64],[68,70],[78,77]],'tome','みぎたてから むすぶ'),
+      s([[82,14],[88,18],[86,26],[78,26],[76,18],[82,14]],'tome','はんだくてん（まる）')
+    ]),
+
+    // ================= KATAKANA (46 basic) =================
+    // ア行
+    ch('ア','kata','ア行','ア','アイス・アリ',[
+      s([[20,24],[80,24],[62,46]],'harai','よこから ひだりしたへ はらう'),
+      s([[50,38],[48,60],[36,78],[24,86]],'harai','たてから ひだりへ はらう')
+    ]),
+    ch('イ','kata','ア行','イ','イルカ・イチゴ',[
+      s([[72,18],[52,38],[24,58]],'harai','ななめに すっと はらう'),
+      s([[54,38],[54,64],[54,86]],'tome','たてに まっすぐ とめる')
+    ]),
+    ch('ウ','kata','ア行','ウ','ウサギ・ウミ',[
+      s([[50,14],[50,28]],'tome','うえの たて'),
+      s([[24,30],[24,48]],'tome','ひだりの たて'),
+      s([[24,32],[76,32],[70,56],[56,74],[36,86]],'harai','よこから ひだりへ はらう')
+    ]),
+    ch('エ','kata','ア行','エ','エプロン・エレベーター',[
+      s([[26,28],[74,28]],'tome','うえの よこ'),
+      s([[50,28],[50,76]],'tome','まんなかの たて'),
+      s([[18,76],[82,76]],'tome','したの よこ')
+    ]),
+    ch('オ','kata','ア行','オ','オレンジ・オルガン',[
+      s([[20,34],[82,34]],'tome','よこに まっすぐ'),
+      s([[58,16],[58,82],[48,74]],'hane','たてに おりて はねる'),
+      s([[58,34],[42,56],[22,74]],'harai','ひだりへ はらう')
+    ]),
+
+    // カ行
+    ch('カ','kata','カ行','カ','カメラ・カラス',[
+      s([[22,34],[78,34],[74,64],[66,82],[56,74]],'hane','よこから おれて はねる'),
+      s([[50,16],[44,48],[32,72],[20,84]],'harai','ななめに はらう')
+    ]),
+    ch('キ','kata','カ行','キ','キリン・キウイ',[
+      s([[24,32],[76,26]],'tome','うえの よこ'),
+      s([[18,56],[82,50]],'tome','したの よこ'),
+      s([[46,16],[52,50],[58,84]],'tome','ななめの たて')
+    ]),
+    ch('ク','kata','カ行','ク','クレヨン・クマ',[
+      s([[46,16],[36,36],[24,52]],'harai','ひだりへ はらう'),
+      s([[40,28],[74,28],[64,54],[48,74],[28,86]],'harai','よこから ひだりへ はらう')
+    ]),
+    ch('ケ','kata','カ行','ケ','ケーキ・ケチャップ',[
+      s([[42,16],[34,36],[22,52]],'harai','ひだりへ はらう'),
+      s([[34,34],[82,34]],'tome','よこに まっすぐ'),
+      s([[58,34],[54,58],[44,76],[32,86]],'harai','たてから ひだりへ はらう')
+    ]),
+    ch('コ','kata','カ行','コ','コアラ・コップ',[
+      s([[24,26],[76,26],[76,76]],'tome','よこから おれて たて'),
+      s([[24,76],[76,76]],'tome','したの よこ')
+    ]),
+
+    // サ行
+    ch('サ','kata','サ行','サ','サッカー・サラダ',[
+      s([[18,36],[82,36]],'tome','よこに まっすぐ'),
+      s([[34,18],[34,58]],'tome','ひだりの たて'),
+      s([[64,16],[64,52],[58,72],[44,86]],'harai','みぎたてから ひだりへ はらう')
+    ]),
+    ch('シ','kata','サ行','シ','シマウマ・シーソー',[
+      s([[28,22],[40,30]],'tome','1: うえの てん'),
+      s([[20,44],[32,52]],'tome','2: なかの てん'),
+      s([[26,80],[52,66],[74,46],[86,28]],'harai','3: したから うえへ はらう！')
+    ]),
+    ch('ス','kata','サ行','ス','スイカ・スプーン',[
+      s([[24,26],[74,26],[62,50],[44,70],[20,84]],'harai','よこから おれて はらう'),
+      s([[54,56],[70,70],[84,82]],'tome','みぎしたへ とめる')
+    ]),
+    ch('セ','kata','サ行','セ','セーター・セミ',[
+      s([[18,44],[80,34],[66,56]],'harai','よこから おれて はらう'),
+      s([[38,18],[38,74],[44,80],[78,80]],'tome','たてから みぎへ まげる')
+    ]),
+    ch('ソ','kata','サ行','ソ','ソリ・ソフトクリーム',[
+      s([[28,22],[36,38]],'tome','1: ひだりの てん'),
+      s([[78,22],[64,52],[46,74],[28,86]],'harai','2: うえから したへ はらう！')
+    ]),
+
+    // タ行
+    ch('タ','kata','タ行','タ','タオル・タコ',[
+      s([[48,16],[36,38],[22,54]],'harai','ひだりへ はらう'),
+      s([[40,28],[74,28],[64,54],[46,74],[26,86]],'harai','よこから ひだりへ はらう'),
+      s([[38,44],[52,54],[62,62]],'tome','なかの てん')
+    ]),
+    ch('チ','kata','タ行','チ','チーズ・チューリップ',[
+      s([[70,18],[48,24],[26,28]],'harai','うえを ひだりへ はらう'),
+      s([[18,50],[82,50]],'tome','よこに まっすぐ'),
+      s([[52,24],[52,54],[46,74],[34,86]],'harai','たてから ひだりへ はらう')
+    ]),
+    ch('ツ','kata','タ行','ツ','ツバメ・ツリー',[
+      s([[24,24],[30,40]],'tome','1: ひだりの てん'),
+      s([[46,20],[52,36]],'tome','2: なかの てん'),
+      s([[80,24],[68,54],[52,74],[32,86]],'harai','3: うえから したへ はらう！')
+    ]),
+    ch('テ','kata','タ行','テ','テレビ・テント',[
+      s([[28,24],[72,24]],'tome','うえの よこ'),
+      s([[18,46],[82,46]],'tome','したの よこ'),
+      s([[52,46],[50,66],[42,78],[32,86]],'harai','たてから ひだりへ はらう')
+    ]),
+    ch('ト','kata','タ行','ト','トマト・トラック',[
+      s([[40,16],[40,86]],'tome','たてに まっすぐ'),
+      s([[40,42],[58,50],[76,60]],'tome','みぎしたへ とめる')
+    ]),
+
+    // ナ行
+    ch('ナ','kata','ナ行','ナ','ナイフ・ナス',[
+      s([[18,38],[82,38]],'tome','よこに まっすぐ'),
+      s([[52,16],[52,48],[44,70],[30,86]],'harai','たてから ひだりへ はらう')
+    ]),
+    ch('ニ','kata','ナ行','ニ','ニンジン・ニワトリ',[
+      s([[28,32],[72,32]],'tome','うえの よこ'),
+      s([[18,70],[82,70]],'tome','したの よこ')
+    ]),
+    ch('ヌ','kata','ナ行','ヌ','ヌードル・ぬいぐるみ',[
+      s([[24,26],[74,26],[62,52],[44,72],[22,86]],'harai','よこから おれて はらう'),
+      s([[34,44],[58,62],[78,78]],'tome','ななめに かさねる')
+    ]),
+    ch('ネ','kata','ナ行','ネ','ネコ・ネクタイ',[
+      s([[48,14],[52,24]],'tome','うえの てん'),
+      s([[24,34],[72,34],[48,54],[20,70]],'harai','よこから ひだりへ はらう'),
+      s([[50,52],[50,86]],'tome','まんなかの たて'),
+      s([[56,54],[72,64],[84,74]],'tome','みぎの てん')
+    ]),
+    ch('ノ','kata','ナ行','ノ','ノート・ノコギリ',[
+      s([[74,20],[60,50],[44,72],[24,86]],'harai','おおきく ひだりへ はらう')
+    ]),
+
+    // ハ行
+    ch('ハ','kata','ハ行','ハ','ハンカチ・ハムスター',[
+      s([[38,24],[30,54],[18,80]],'harai','ひだりへ はらう'),
+      s([[62,24],[72,54],[84,80]],'tome','みぎしたへ とめる')
+    ]),
+    ch('ヒ','kata','ハ行','ヒ','ヒヨコ・飛行機',[
+      s([[74,34],[50,42],[30,48]],'tome','みじかい よこ'),
+      s([[30,18],[30,74],[38,80],[78,80]],'tome','たてから みぎへ まげる')
+    ]),
+    ch('フ','kata','ハ行','フ','フライパン・フクロウ',[
+      s([[22,28],[78,28],[68,54],[50,74],[28,86]],'harai','よこから おれて はらう')
+    ]),
+    ch('ヘ','kata','ハ行','ヘ','ヘリコプター・ペン',[
+      s([[16,60],[32,42],[40,36],[60,52],[86,74]],'tome','やまを つくって みぎしたへ')
+    ]),
+    ch('ホ','kata','ハ行','ホ','ホタル・ホテル',[
+      s([[20,34],[80,34]],'tome','よこに まっすぐ'),
+      s([[50,16],[50,82],[40,74]],'hane','たてから はねる'),
+      s([[34,50],[26,64],[18,76]],'harai','ひだりへ はらう'),
+      s([[66,50],[76,64],[84,76]],'tome','みぎの てん')
+    ]),
+
+    // マ行
+    ch('マ','kata','マ行','マ','マスク・マイク',[
+      s([[20,28],[80,28],[64,48],[50,62]],'harai','よこから おれて はらう'),
+      s([[36,52],[50,66],[62,80]],'tome','したの てん')
+    ]),
+    ch('ミ','kata','マ行','ミ','ミカン・ミルク',[
+      s([[30,22],[54,26],[70,32]],'tome','うえの せん'),
+      s([[26,48],[52,52],[70,58]],'tome','なかの せん'),
+      s([[22,74],[54,80],[78,86]],'tome','したの せん')
+    ]),
+    ch('ム','kata','マ行','ム','ムシ・ムーン',[
+      s([[50,18],[36,52],[22,78],[76,72]],'tome','おれて みぎへ'),
+      s([[64,54],[76,72],[84,84]],'tome','みぎの てん')
+    ]),
+    ch('メ','kata','マ行','メ','メロン・メガネ',[
+      s([[70,18],[56,48],[40,72],[22,86]],'harai','ひだりへ はらう'),
+      s([[32,38],[54,54],[74,72]],'tome','ななめに かさねる')
+    ]),
+    ch('モ','kata','マ行','モ','モモ・モグラ',[
+      s([[26,26],[74,26]],'tome','うえの よこ'),
+      s([[18,50],[82,50]],'tome','したの よこ'),
+      s([[48,26],[48,74],[56,80],[80,80]],'tome','たてから みぎへ まげる')
+    ]),
+
+    // ヤ行
+    ch('ヤ','kata','ヤ行','ヤ','ヤギ・ヤシ',[
+      s([[18,46],[78,32],[64,56]],'harai','よこから おれて はらう'),
+      s([[38,18],[46,52],[54,86]],'tome','ななめの たて')
+    ]),
+    ch('ユ','kata','ヤ行','ユ','ユニコーン・ユリ',[
+      s([[26,32],[70,32],[64,74]],'tome','よこから おれて たて'),
+      s([[18,76],[82,76]],'tome','したの よこ')
+    ]),
+    ch('ヨ','kata','ヤ行','ヨ','ヨット・ヨーグルト',[
+      s([[24,24],[74,24],[74,80]],'tome','よこから おれて たて'),
+      s([[26,50],[74,50]],'tome','なかの よこ'),
+      s([[22,78],[74,78]],'tome','したの よこ')
+    ]),
+
+    // ラ行
+    ch('ラ','kata','ラ行','ラ','ライオン・ラッパ',[
+      s([[28,22],[72,22]],'tome','うえの よこ'),
+      s([[20,44],[78,44],[68,64],[52,78],[32,86]],'harai','よこから おれて はらう')
+    ]),
+    ch('リ','kata','ラ行','リ','リンゴ・リボン',[
+      s([[32,20],[32,56]],'tome','ひだりの たて'),
+      s([[68,18],[68,54],[60,74],[44,86]],'harai','みぎたてから ひだりへ はらう')
+    ]),
+    ch('ル','kata','ラ行','ル','ルビー・ルール',[
+      s([[34,22],[34,54],[28,74],[18,84]],'harai','ひだりたてから はらう'),
+      s([[58,20],[58,80],[72,68],[86,52]],'harai','みぎたてから うえへ はらう')
+    ]),
+    ch('レ','kata','ラ行','レ','レモン・レストラン',[
+      s([[32,20],[32,80],[56,68],[82,48]],'harai','たてから みぎうえへ はらう')
+    ]),
+    ch('ロ','kata','ラ行','ロ','ロボット・ロケット',[
+      s([[24,26],[24,78]],'tome','ひだりの たて'),
+      s([[24,26],[76,26],[76,78]],'tome','よこから おれて たて'),
+      s([[24,76],[76,76]],'tome','したの よこ')
+    ]),
+
+    // ワ行
+    ch('ワ','kata','ワ行','ワ','ワニ・ワシ',[
+      s([[24,26],[24,52]],'tome','ひだりの たて'),
+      s([[24,26],[76,26],[70,54],[54,74],[34,86]],'harai','よこから おれて はらう')
+    ]),
+    ch('ヲ','kata','ワ行','ヲ','ヲ（カタカナ）',[
+      s([[22,26],[76,26]],'tome','うえの よこ'),
+      s([[24,50],[68,50]],'tome','したの よこ'),
+      s([[76,26],[68,56],[54,74],[32,86]],'harai','みぎから ひだりへ はらう')
+    ]),
+    ch('ン','kata','ワ行','ン','パン・メロン',[
+      s([[24,28],[38,38]],'tome','1: うえの てん'),
+      s([[24,80],[52,66],[72,48],[86,28]],'harai','2: したから うえへ はらう！')
+    ]),
+
+    // ================= GRADE 1 KANJI (41) =================
+    ch('一','k1','1〜3かく','いち・ひと','一ねん・一つ',[
+      s([[14,50],[86,50]],'tome','ひだりから みぎへ まっすぐ')
+    ]),
+    ch('二','k1','1〜3かく','に・ふた','二ほん・二つ',[
+      s([[26,32],[74,32]],'tome','うえの みじかい よこ'),
+      s([[14,72],[86,72]],'tome','したの ながい よこ')
+    ]),
+    ch('三','k1','1〜3かく','さん・みっ','三にん・三つ',[
+      s([[24,24],[76,24]],'tome','うえの よこ'),
+      s([[28,50],[72,50]],'tome','なかの よこ'),
+      s([[14,78],[86,78]],'tome','したの ながい よこ')
+    ]),
+    ch('四','k1','4〜6かく','し・よん・よっ','四がつ・四つ',[
+      s([[18,26],[22,80]],'tome','ひだりの たて'),
+      s([[18,26],[82,26],[78,80]],'tome','よこから おれて たて'),
+      s([[40,26],[38,48],[28,62]],'harai','なかの ひだり はらい'),
+      s([[58,26],[58,56],[62,60],[74,60]],'tome','なかの みぎ まがり'),
+      s([[22,78],[78,78]],'tome','したの よこ')
+    ]),
+    ch('五','k1','4〜6かく','ご・いつ','五えん・五つ',[
+      s([[22,22],[78,22]],'tome','うえの よこ'),
+      s([[48,22],[40,80]],'tome','ななめの たて'),
+      s([[26,50],[70,50],[66,80]],'tome','よこから おれて たて'),
+      s([[14,80],[86,80]],'tome','したの ながい よこ')
+    ]),
+    ch('六','k1','4〜6かく','ろく・むっ','六じ・六つ',[
+      s([[50,14],[50,28]],'tome','うえの てん'),
+      s([[14,36],[86,36]],'tome','ながい よこ'),
+      s([[38,52],[28,70],[18,84]],'harai','ひだりへ はらう'),
+      s([[62,52],[74,68],[84,84]],'tome','みぎへ とめる')
+    ]),
+    ch('七','k1','1〜3かく','しち・なな','七がつ・七つ',[
+      s([[16,46],[84,38]],'tome','すこし みぎあがりの よこ'),
+      s([[44,16],[44,74],[52,82],[78,82],[82,70]],'hane','たてから まがって はねる')
+    ]),
+    ch('八','k1','1〜3かく','はち・やっ','八がつ・八つ',[
+      s([[38,26],[30,56],[16,82]],'harai','ひだりへ はらう'),
+      s([[56,20],[68,54],[84,82]],'harai','みぎへ はらう')
+    ]),
+    ch('九','k1','1〜3かく','きゅう・く・ここの','九がつ・九つ',[
+      s([[48,14],[44,48],[32,72],[16,84]],'harai','ひだりへ はらう'),
+      s([[20,38],[68,34],[64,74],[70,82],[84,82],[86,70]],'hane','おれて まがって はねる')
+    ]),
+    ch('十','k1','1〜3かく','じゅう・とお','十えん・十にん',[
+      s([[14,48],[86,48]],'tome','よこに まっすぐ'),
+      s([[50,14],[50,86]],'tome','たてに まっすぐ')
+    ]),
+    ch('人','k1','1〜3かく','じん・にん・ひと','大人・三人',[
+      s([[52,16],[44,48],[30,72],[16,86]],'harai','ひだりへ はらう'),
+      s([[44,44],[60,66],[84,86]],'harai','みぎへ はらう')
+    ]),
+    ch('大','k1','1〜3かく','だい・おお','大きい・大人',[
+      s([[16,40],[84,40]],'tome','よこに まっすぐ'),
+      s([[50,14],[46,48],[32,72],[16,86]],'harai','ひだりへ はらう'),
+      s([[50,42],[66,66],[86,86]],'harai','みぎへ はらう')
+    ]),
+    ch('小','k1','1〜3かく','しょう・ちい・こ','小さい・小学校',[
+      s([[50,16],[50,84],[40,74]],'hane','1: まんなか たてから はねる！'),
+      s([[30,42],[24,60],[16,74]],'harai','2: ひだりへ はらう'),
+      s([[70,42],[78,58],[84,74]],'tome','3: みぎの てん')
+    ]),
+    ch('中','k1','4〜6かく','ちゅう・なか','中がっこう・一日中',[
+      s([[20,32],[24,62]],'tome','ひだりの たて'),
+      s([[20,32],[80,32],[76,62]],'tome','よこから おれて たて'),
+      s([[24,60],[76,60]],'tome','したの よこ'),
+      s([[50,12],[50,88]],'tome','まんなかを たてに まっすぐ')
+    ]),
+    ch('上','k1','1〜3かく','じょう・うえ・あ','上ぐつ・上がる',[
+      s([[50,14],[50,80]],'tome','1: たてに まっすぐ！'),
+      s([[50,46],[78,46]],'tome','2: みじかい よこ'),
+      s([[14,80],[86,80]],'tome','3: したの ながい よこ')
+    ]),
+    ch('下','k1','1〜3かく','か・げ・した・さ','下ぐつ・下がる',[
+      s([[14,22],[86,22]],'tome','うえの ながい よこ'),
+      s([[50,22],[50,86]],'tome','まんなかの たて'),
+      s([[54,44],[68,52],[80,60]],'tome','みぎの てん')
+    ]),
+    ch('左','k1','4〜6かく','さ・ひだり','左手・左がわ',[
+      s([[18,32],[84,32]],'tome','1: よこから かく！（左）'),
+      s([[48,14],[38,48],[26,68],[14,82]],'harai','2: ひだりへ はらう'),
+      s([[42,56],[78,56]],'tome','3: エの うえ'),
+      s([[60,56],[60,82]],'tome','4: エの たて'),
+      s([[30,82],[86,82]],'tome','5: エの した')
+    ]),
+    ch('右','k1','4〜6かく','う・ゆう・みぎ','右手・右がわ',[
+      s([[48,14],[38,48],[26,68],[14,82]],'harai','1: ひだりはらいから かく！（右）'),
+      s([[16,32],[84,32]],'tome','2: よこに まっすぐ'),
+      s([[38,54],[40,84]],'tome','3: 口の ひだり'),
+      s([[38,54],[78,54],[74,84]],'tome','4: 口の よこおれ'),
+      s([[40,82],[74,82]],'tome','5: 口の した')
+    ]),
+    ch('木','k1','4〜6かく','もく・き','木ようび・大木',[
+      s([[18,38],[82,38]],'tome','よこに まっすぐ'),
+      s([[50,14],[50,88]],'tome','たてに まっすぐ とめる'),
+      s([[50,38],[34,62],[16,80]],'harai','ひだりへ はらう'),
+      s([[50,38],[66,62],[84,80]],'harai','みぎへ はらう')
+    ]),
+    ch('林','k1','7かく〜','りん・はやし','木林・はやし',[
+      s([[12,38],[44,38]],'tome','ひだり木 1'),
+      s([[29,14],[29,88]],'tome','ひだり木 2'),
+      s([[29,38],[20,58],[10,76]],'harai','ひだり木 3'),
+      s([[29,48],[38,58],[44,66]],'tome','ひだり木 4'),
+      s([[52,36],[88,36]],'tome','みぎ木 1'),
+      s([[68,14],[68,88]],'tome','みぎ木 2'),
+      s([[68,36],[58,60],[46,78]],'harai','みぎ木 3'),
+      s([[68,36],[78,60],[90,80]],'harai','みぎ木 4')
+    ]),
+    ch('森','k1','7かく〜','しん・もり','森林・もり',[
+      s([[24,24],[76,24]],'tome','うえ木 1'),
+      s([[50,10],[50,48]],'tome','うえ木 2'),
+      s([[50,24],[34,38],[18,46]],'harai','うえ木 3'),
+      s([[50,24],[66,38],[82,46]],'harai','うえ木 4'),
+      s([[12,62],[44,62]],'tome','ひだり木 1'),
+      s([[29,48],[29,90]],'tome','ひだり木 2'),
+      s([[29,62],[20,76],[10,86]],'harai','ひだり木 3'),
+      s([[29,68],[38,76],[44,82]],'tome','ひだり木 4'),
+      s([[54,62],[88,62]],'tome','みぎ木 1'),
+      s([[70,48],[70,90]],'tome','みぎ木 2'),
+      s([[70,62],[60,76],[48,86]],'harai','みぎ木 3'),
+      s([[70,62],[80,76],[90,86]],'harai','みぎ木 4')
+    ]),
+    ch('山','k1','1〜3かく','さん・やま','ふじ山・火山',[
+      s([[50,16],[50,80]],'tome','1: まんなかの たて！'),
+      s([[20,42],[20,80],[80,78]],'tome','2: ひだりから おれて よこ'),
+      s([[80,40],[80,84]],'tome','3: みぎの たて')
+    ]),
+    ch('川','k1','1〜3かく','せん・かわ','小川・川あそび',[
+      s([[26,20],[26,56],[22,74],[16,86]],'harai','ひだりたて はらう'),
+      s([[50,22],[50,76]],'tome','まんなかの たて'),
+      s([[76,16],[76,88]],'tome','みぎの ながい たて')
+    ]),
+    ch('田','k1','4〜6かく','でん・た','田んぼ・水田',[
+      s([[20,22],[22,82]],'tome','1: ひだりの たて'),
+      s([[20,22],[80,22],[78,82]],'tome','2: よこから おれて たて'),
+      s([[50,22],[50,80]],'tome','3: まんなかの たて！'),
+      s([[22,50],[78,50]],'tome','4: まんなかの よこ'),
+      s([[22,80],[78,80]],'tome','5: したの よこ')
+    ]),
+    ch('日','k1','4〜6かく','にち・じつ・ひ・か','一日・日ようび',[
+      s([[26,20],[26,84]],'tome','ひだりの たて'),
+      s([[26,20],[74,20],[74,84]],'tome','よこから おれて たて'),
+      s([[26,50],[74,50]],'tome','なかの よこ'),
+      s([[26,80],[74,80]],'tome','したの よこ')
+    ]),
+    ch('火','k1','4〜6かく','か・ひ','火ようび・花火',[
+      s([[22,36],[26,48],[28,58]],'tome','1: ひだりの てん'),
+      s([[78,32],[68,46],[58,56]],'harai','2: みぎから はらう'),
+      s([[50,14],[48,48],[36,72],[18,86]],'harai','3: まんなかから ひだりへ はらう'),
+      s([[50,48],[66,68],[86,86]],'harai','4: みぎへ はらう')
+    ]),
+    ch('水','k1','4〜6かく','すい・みず','水ようび・水どう',[
+      s([[50,14],[50,86],[40,76]],'hane','1: まんなか たてから はねる！'),
+      s([[18,42],[40,42],[32,62],[16,80]],'harai','2: ひだりの フ'),
+      s([[80,28],[68,42],[54,50]],'harai','3: みぎうえから はらう'),
+      s([[52,44],[68,66],[86,82]],'harai','4: みぎしたへ はらう')
+    ]),
+    ch('土','k1','1〜3かく','ど・と・つち','土ようび・土だんご',[
+      s([[24,46],[76,46]],'tome','うえの よこ'),
+      s([[50,16],[50,80]],'tome','まんなかの たて'),
+      s([[14,80],[86,80]],'tome','したの ながい よこ')
+    ]),
+    ch('月','k1','4〜6かく','げつ・がつ・つき','月ようび・一月',[
+      s([[30,18],[30,54],[26,74],[18,86]],'harai','ひだりたて はらう'),
+      s([[30,18],[74,18],[74,84],[64,76]],'hane','よこおれ たてから はねる'),
+      s([[30,42],[74,42]],'tome','なかの よこ 1'),
+      s([[30,62],[74,62]],'tome','なかの よこ 2')
+    ]),
+    ch('口','k1','1〜3かく','こう・くち','入口・出口',[
+      s([[22,26],[26,78]],'tome','ひだりの たて'),
+      s([[22,26],[78,26],[74,78]],'tome','よこから おれて たて'),
+      s([[26,76],[74,76]],'tome','したの よこ')
+    ]),
+    ch('目','k1','4〜6かく','もく・め','目だま・一日目',[
+      s([[28,18],[28,84]],'tome','ひだりの たて'),
+      s([[28,18],[72,18],[72,84]],'tome','よこから おれて たて'),
+      s([[28,40],[72,40]],'tome','なかの よこ 1'),
+      s([[28,60],[72,60]],'tome','なかの よこ 2'),
+      s([[28,80],[72,80]],'tome','したの よこ')
+    ]),
+    ch('手','k1','4〜6かく','しゅ・て','左手・右手',[
+      s([[70,16],[48,22],[26,26]],'harai','うえを ひだりへ はらう'),
+      s([[22,42],[78,42]],'tome','うえの よこ'),
+      s([[14,60],[86,60]],'tome','したの ながい よこ'),
+      s([[50,22],[52,58],[52,84],[42,76]],'hane','たてから はねる')
+    ]),
+    ch('足','k1','7かく〜','そく・あし・た','足あと・一足',[
+      s([[30,18],[34,42]],'tome','口の ひだり'),
+      s([[30,18],[70,18],[66,42]],'tome','口の よこおれ'),
+      s([[34,40],[66,40]],'tome','口の した'),
+      s([[50,40],[50,78]],'tome','まんなかの たて'),
+      s([[50,58],[74,58]],'tome','みぎの よこ'),
+      s([[34,54],[28,70],[18,84]],'harai','ひだりへ はらう'),
+      s([[30,68],[54,78],[84,84]],'harai','みぎへ はらう')
+    ]),
+    ch('力','k1','1〜3かく','りょく・りき・ちから','力もち・体力',[
+      s([[20,36],[80,36],[74,68],[66,84],[56,74]],'hane','よこから おれて はねる'),
+      s([[50,14],[44,48],[32,72],[18,86]],'harai','ななめに はらう')
+    ]),
+    ch('子','k1','1〜3かく','し・す・こ','子ども・男の子',[
+      s([[26,20],[72,20],[52,38]],'tome','うえから おれる'),
+      s([[50,38],[54,62],[52,84],[42,76]],'hane','たてから はねる'),
+      s([[14,52],[86,52]],'tome','よこに まっすぐ')
+    ]),
+    ch('学','k1','7かく〜','がく・まな','学校・学ぶ',[
+      s([[26,14],[32,24]],'tome','ひだりの てん'),
+      s([[48,12],[52,22]],'tome','まんなかの てん'),
+      s([[74,14],[68,24],[62,30]],'harai','みぎから はらう'),
+      s([[18,32],[16,46]],'tome','わかんむり ひだり'),
+      s([[18,32],[82,32],[76,44]],'harai','わかんむり よこおれ'),
+      s([[32,46],[66,46],[50,58]],'tome','子の 1'),
+      s([[50,58],[52,72],[50,86],[40,78]],'hane','子の 2 はねる'),
+      s([[16,68],[84,68]],'tome','子の 3 よこ')
+    ]),
+    ch('本','k1','4〜6かく','ほん・もと','本だな・日本',[
+      s([[18,36],[82,36]],'tome','よこに まっすぐ'),
+      s([[50,14],[50,88]],'tome','たてに まっすぐ'),
+      s([[50,36],[34,60],[16,78]],'harai','ひだりへ はらう'),
+      s([[50,36],[66,60],[84,78]],'harai','みぎへ はらう'),
+      s([[30,72],[70,72]],'tome','したの みじかい よこ')
+    ]),
+    ch('年','k1','4〜6かく','ねん・とし','一年生・今年',[
+      s([[36,14],[28,32],[18,46]],'harai','ひだりうえ はらう'),
+      s([[32,28],[78,28]],'tome','うえの よこ'),
+      s([[28,48],[74,48]],'tome','なかの よこ'),
+      s([[30,48],[30,68]],'tome','ひだりの たて'),
+      s([[14,68],[86,68]],'tome','したの ながい よこ'),
+      s([[54,28],[54,88]],'tome','まんなかの たて')
+    ]),
+    ch('花','k1','7かく〜','か・はな','花火・花びら',[
+      s([[16,26],[84,26]],'tome','くさかんむり よこ'),
+      s([[34,14],[36,36]],'tome','くさかんむり ひだり'),
+      s([[66,14],[62,36]],'tome','くさかんむり みぎ'),
+      s([[38,42],[28,58],[16,70]],'harai','にんべん はらう'),
+      s([[30,58],[30,86]],'tome','にんべん たて'),
+      s([[80,50],[66,60],[54,66]],'harai','ヒの 1 はらう'),
+      s([[54,44],[54,78],[60,84],[82,84],[84,72]],'hane','ヒの 2 まがって はねる')
+    ]),
+    ch('天','k1','4〜6かく','てん・あめ・あま','天気・天の川',[
+      s([[22,24],[78,24]],'tome','うえの よこ'),
+      s([[16,48],[84,48]],'tome','したの よこ'),
+      s([[50,24],[46,56],[32,74],[16,86]],'harai','ひだりへ はらう'),
+      s([[50,50],[66,70],[86,86]],'harai','みぎへ はらう')
+    ]),
+    ch('正','k1','4〜6かく','せい・しょう・ただ','お正月・正しい',[
+      s([[20,22],[80,22]],'tome','うえの よこ'),
+      s([[50,22],[50,80]],'tome','まんなかの たて'),
+      s([[50,50],[78,50]],'tome','みぎの よこ'),
+      s([[28,46],[28,80]],'tome','ひだりの たて'),
+      s([[14,80],[86,80]],'tome','したの ながい よこ')
+    ]),
+
+    // ================= GRADE 2 KANJI (17) =================
+    ch('今','k2','4〜6かく','こん・いま','今日・今年',[
+      s([[50,14],[34,36],[14,54]],'harai','ひだりへ はらう'),
+      s([[50,14],[68,36],[86,54]],'harai','みぎへ はらう'),
+      s([[38,44],[62,44]],'tome','なかの よこ'),
+      s([[24,60],[74,60],[56,86]],'tome','よこから おれる')
+    ]),
+    ch('元','k2','4〜6かく','げん・がん・もと','元気・元日',[
+      s([[26,22],[74,22]],'tome','うえの よこ'),
+      s([[16,44],[84,44]],'tome','したの よこ'),
+      s([[40,44],[36,68],[18,86]],'harai','ひだりへ はらう'),
+      s([[58,44],[58,78],[64,84],[82,84],[84,72]],'hane','まがって はねる')
+    ]),
+    ch('公','k2','4〜6かく','こう・おおやけ','公園・公平',[
+      s([[38,20],[28,40],[16,54]],'harai','ひだりへ はらう'),
+      s([[62,18],[74,38],[86,54]],'harai','みぎへ はらう'),
+      s([[50,44],[36,66],[24,80],[74,76]],'tome','ムの 1'),
+      s([[64,62],[74,74],[82,86]],'tome','ムの てん')
+    ]),
+    ch('切','k2','4〜6かく','せつ・き','切る・大切',[
+      s([[14,48],[46,40]],'tome','七の よこ'),
+      s([[28,22],[28,68],[34,74],[44,72],[46,62]],'hane','七の まがり はねる'),
+      s([[50,30],[84,30],[80,68],[74,84],[64,76]],'hane','刀の 1 はねる'),
+      s([[64,30],[58,60],[44,84]],'harai','刀の 2 はらう')
+    ]),
+    ch('友','k2','4〜6かく','ゆう・とも','友だち・しん友',[
+      s([[18,30],[82,30]],'tome','よこに まっすぐ'),
+      s([[48,14],[38,48],[26,70],[14,84]],'harai','ひだりへ はらう'),
+      s([[38,50],[72,50],[56,72],[28,86]],'harai','又の 1 はらう'),
+      s([[42,58],[62,74],[84,86]],'harai','又の 2 はらう')
+    ]),
+    ch('太','k2','4〜6かく','たい・た・ふと','太よう・太い',[
+      s([[16,38],[84,38]],'tome','よこに まっすぐ'),
+      s([[50,14],[46,46],[32,70],[16,84]],'harai','ひだりへ はらう'),
+      s([[50,40],[66,64],[86,84]],'harai','みぎへ はらう'),
+      s([[44,72],[54,82]],'tome','したの てん')
+    ]),
+    ch('心','k2','4〜6かく','しん・こころ','安心・心ぞう',[
+      s([[20,48],[16,64],[14,74]],'tome','1: ひだりの てん'),
+      s([[34,40],[34,74],[44,82],[70,82],[74,66]],'hane','2: まがって はねる！'),
+      s([[48,26],[54,36],[58,44]],'tome','3: なかの てん'),
+      s([[78,38],[84,50],[88,62]],'tome','4: みぎの てん')
+    ]),
+    ch('方','k2','4〜6かく','ほう・かた','夕方・やり方',[
+      s([[50,14],[50,28]],'tome','1: うえの てん'),
+      s([[14,32],[86,32]],'tome','2: ながい よこ'),
+      s([[46,50],[74,50],[68,76],[60,86],[50,78]],'hane','3: よこおれ はねる！'),
+      s([[48,32],[42,58],[30,74],[16,86]],'harai','4: ひだりへ はらう！')
+    ]),
+    ch('止','k2','4〜6かく','し・と','止まる・中止',[
+      s([[50,16],[50,80]],'tome','1: まんなかの たて'),
+      s([[50,46],[78,46]],'tome','2: みぎの よこ'),
+      s([[28,38],[28,80]],'tome','3: ひだりの たて'),
+      s([[14,80],[86,80]],'tome','4: したの ながい よこ')
+    ]),
+    ch('父','k2','4〜6かく','ふ・ちち','お父さん・父母',[
+      s([[38,18],[28,34],[18,46]],'harai','ひだりうえ はらう'),
+      s([[62,18],[74,32],[84,44]],'tome','みぎうえ てん'),
+      s([[64,40],[50,64],[20,86]],'harai','ひだりへ はらう'),
+      s([[34,42],[56,66],[84,86]],'harai','みぎへ はらう')
+    ]),
+    ch('牛','k2','4〜6かく','ぎゅう・うし','牛にゅう・子牛',[
+      s([[34,20],[26,38],[18,52]],'harai','ひだりうえ はらう'),
+      s([[28,38],[78,38]],'tome','うえの よこ'),
+      s([[14,62],[86,62]],'tome','したの よこ'),
+      s([[52,14],[52,88]],'tome','まんなかの たて')
+    ]),
+    ch('東','k2','7かく〜','とう・ひがし','東ぐち・東京',[
+      s([[20,24],[80,24]],'tome','うえの よこ'),
+      s([[26,38],[28,62]],'tome','日の ひだり'),
+      s([[26,38],[74,38],[72,62]],'tome','日の よこおれ'),
+      s([[28,50],[72,50]],'tome','日の なかよこ'),
+      s([[28,62],[72,62]],'tome','日の したよこ'),
+      s([[50,12],[50,88]],'tome','まんなかの たて'),
+      s([[50,62],[34,76],[16,86]],'harai','ひだりへ はらう'),
+      s([[50,62],[66,76],[84,86]],'harai','みぎへ はらう')
+    ]),
+    ch('西','k2','4〜6かく','せい・さい・にし','西ぐち・東西',[
+      s([[16,22],[84,22]],'tome','うえの よこ'),
+      s([[20,42],[24,84]],'tome','ひだりの たて'),
+      s([[20,42],[80,42],[76,84]],'tome','よこおれ たて'),
+      s([[42,22],[40,56],[30,70]],'harai','なかの ひだり はらい'),
+      s([[58,22],[58,62],[62,66],[74,66]],'tome','なかの みぎ まがり'),
+      s([[24,82],[76,82]],'tome','したの よこ')
+    ]),
+    ch('南','k2','7かく〜','なん・みなみ','南ぐち・南北',[
+      s([[16,24],[84,24]],'tome','うえの よこ'),
+      s([[50,12],[50,38]],'tome','うえの たて'),
+      s([[20,38],[20,86]],'tome','ひだりの たて'),
+      s([[20,38],[80,38],[80,86],[70,78]],'hane','よこおれ はねる'),
+      s([[36,44],[42,54]],'tome','なかの ひだりてん'),
+      s([[64,44],[58,54]],'harai','なかの みぎはらい'),
+      s([[30,56],[70,56]],'tome','なかの よこ 1'),
+      s([[28,70],[72,70]],'tome','なかの よこ 2'),
+      s([[50,56],[50,84]],'tome','なかの たて')
+    ]),
+    ch('北','k2','4〜6かく','ほく・きた','北かぜ・南北',[
+      s([[40,16],[40,74]],'tome','1: ひだりの たて！'),
+      s([[18,46],[40,46]],'tome','2: ひだりうえの よこ'),
+      s([[16,78],[42,68]],'harai','3: ひだりした はらいあげ'),
+      s([[82,36],[58,48]],'tome','4: みぎの みじかい よこ'),
+      s([[58,16],[58,76],[64,82],[84,82],[86,68]],'hane','5: みぎたて まがって はねる')
+    ]),
+    ch('春','k2','7かく〜','しゅん・はる','春やすみ・立春',[
+      s([[22,22],[78,22]],'tome','よこ 1'),
+      s([[26,34],[74,34]],'tome','よこ 2'),
+      s([[14,48],[86,48]],'tome','よこ 3'),
+      s([[50,12],[42,46],[28,64],[14,76]],'harai','ひだりへ はらう'),
+      s([[56,48],[72,64],[86,74]],'harai','みぎへ はらう'),
+      s([[34,60],[34,88]],'tome','日の ひだり'),
+      s([[34,60],[66,60],[66,88]],'tome','日の よこおれ'),
+      s([[34,74],[66,74]],'tome','日の なかよこ'),
+      s([[34,86],[66,86]],'tome','日の したよこ')
+    ]),
+    ch('光','k2','4〜6かく','こう・ひかり・ひか','日光・光る',[
+      s([[50,14],[50,48]],'tome','1: まんなかの たて'),
+      s([[26,24],[34,38]],'tome','2: ひだりの てん'),
+      s([[74,22],[66,36],[60,42]],'harai','3: みぎから はらう'),
+      s([[16,48],[84,48]],'tome','4: ながい よこ'),
+      s([[42,48],[36,70],[18,86]],'harai','5: ひだりへ はらう'),
+      s([[58,48],[58,78],[64,84],[82,84],[84,70]],'hane','6: まがって はねる')
+    ]),
+
+    // ================= GRADE 3 KANJI (12) =================
+    ch('丁','k3','1〜3かく','ちょう・てい','一丁目・ていねい',[
+      s([[14,24],[86,24]],'tome','うえの ながい よこ'),
+      s([[52,24],[52,86],[40,76]],'hane','たてから はねる')
+    ]),
+    ch('世','k3','4〜6かく','せ・せい・よ','世界・世わ',[
+      s([[14,42],[86,42]],'tome','よこに まっすぐ'),
+      s([[48,18],[48,66]],'tome','まんなかの たて'),
+      s([[72,18],[72,66]],'tome','みぎの たて'),
+      s([[48,64],[72,64]],'tome','なかの よこ'),
+      s([[26,22],[26,82],[82,82]],'tome','ひだりたてから おれて よこ')
+    ]),
+    ch('主','k3','4〜6かく','しゅ・ぬし・おも','主人・持ち主',[
+      s([[46,14],[54,24]],'tome','1: うえの てん'),
+      s([[20,32],[80,32]],'tome','2: うえの よこ'),
+      s([[50,32],[50,82]],'tome','3: まんなかの たて！'),
+      s([[26,56],[74,56]],'tome','4: なかの よこ'),
+      s([[14,82],[86,82]],'tome','5: したの よこ')
+    ]),
+    ch('予','k3','4〜6かく','よ','予定・予しゅう',[
+      s([[26,20],[72,20],[52,36]],'tome','うえから おれる'),
+      s([[44,32],[56,42]],'tome','なかの てん'),
+      s([[16,46],[82,46],[68,62]],'harai','よこから おれて はらう'),
+      s([[52,46],[52,86],[42,76]],'hane','たてから はねる')
+    ]),
+    ch('仕','k3','4〜6かく','し・つか','仕事・しかた',[
+      s([[34,16],[24,42],[14,58]],'harai','にんべん はらう'),
+      s([[26,40],[26,86]],'tome','にんべん たて'),
+      s([[38,48],[86,48]],'tome','士の ながい よこ'),
+      s([[62,18],[62,80]],'tome','士の たて'),
+      s([[42,80],[82,80]],'tome','士の したよこ')
+    ]),
+    ch('他','k3','4〜6かく','た・ほか','他の人・たにん',[
+      s([[32,16],[22,42],[12,58]],'harai','にんべん はらう'),
+      s([[24,40],[24,86]],'tome','にんべん たて'),
+      s([[36,48],[84,36],[82,66],[74,70]],'hane','也の 1 はねる'),
+      s([[62,18],[62,72]],'tome','也の 2 たて'),
+      s([[46,28],[46,78],[54,84],[84,84],[86,70]],'hane','也の 3 まがって はねる')
+    ]),
+    ch('代','k3','4〜6かく','だい・か・よ','時代・かわり',[
+      s([[34,16],[24,42],[14,58]],'harai','にんべん はらう'),
+      s([[26,40],[26,86]],'tome','にんべん たて'),
+      s([[38,48],[84,40]],'tome','よこの せん'),
+      s([[54,16],[62,56],[74,78],[84,84],[86,70]],'hane','ななめに おりて はねる'),
+      s([[70,22],[80,30]],'tome','みぎうえの てん')
+    ]),
+    ch('安','k3','4〜6かく','あん・やす','安心・安全',[
+      s([[50,12],[50,24]],'tome','うかんむり てん'),
+      s([[20,24],[18,38]],'tome','うかんむり ひだり'),
+      s([[20,24],[80,24],[74,36]],'harai','うかんむり よこおれ'),
+      s([[48,32],[34,62],[66,76],[78,86]],'tome','女の 1 くのじ'),
+      s([[64,46],[52,70],[24,86]],'harai','女の 2 はらう'),
+      s([[16,50],[84,50]],'tome','女の 3 よこ')
+    ]),
+    ch('守','k3','4〜6かく','しゅ・まも','守る・お守り',[
+      s([[50,12],[50,24]],'tome','うかんむり てん'),
+      s([[20,24],[18,38]],'tome','うかんむり ひだり'),
+      s([[20,24],[80,24],[74,36]],'harai','うかんむり よこおれ'),
+      s([[18,52],[82,52]],'tome','寸の よこ'),
+      s([[66,34],[66,86],[56,76]],'hane','寸の たて はねる'),
+      s([[34,62],[44,72]],'tome','寸の てん')
+    ]),
+    ch('定','k3','7かく〜','てい・じょう・さだ','予定・定規',[
+      s([[50,12],[50,24]],'tome','うかんむり てん'),
+      s([[20,24],[18,38]],'tome','うかんむり ひだり'),
+      s([[20,24],[80,24],[74,36]],'harai','うかんむり よこおれ'),
+      s([[28,42],[72,42]],'tome','よこの せん'),
+      s([[50,42],[50,78]],'tome','まんなかの たて'),
+      s([[50,60],[74,60]],'tome','みぎの よこ'),
+      s([[34,54],[28,70],[18,84]],'harai','ひだりへ はらう'),
+      s([[30,68],[54,78],[84,84]],'harai','みぎへ はらう')
+    ]),
+    ch('開','k3','7かく〜','かい・ひら・あ','開く・開店',[
+      s([[18,16],[18,86]],'tome','門 ひだりたて'),
+      s([[18,16],[44,16],[44,44]],'tome','門 ひだりよこおれ'),
+      s([[18,30],[44,30]],'tome','門 ひだりなか'),
+      s([[18,44],[44,44]],'tome','門 ひだりした'),
+      s([[56,16],[56,44]],'tome','門 みぎたて'),
+      s([[56,16],[82,16],[82,86],[74,78]],'hane','門 みぎよこおれ はねる'),
+      s([[56,30],[82,30]],'tome','門 みぎなか'),
+      s([[56,44],[82,44]],'tome','門 みぎした'),
+      s([[34,56],[66,56]],'tome','なかの うえよこ'),
+      s([[28,68],[72,68]],'tome','なかの したよこ'),
+      s([[44,56],[42,74],[32,84]],'harai','なかの ひだりはらい'),
+      s([[58,56],[58,84]],'tome','なかの みぎたて')
+    ]),
+    ch('問','k3','7かく〜','もん・と','問題・質問',[
+      s([[18,16],[18,86]],'tome','門 ひだりたて'),
+      s([[18,16],[44,16],[44,44]],'tome','門 ひだりよこおれ'),
+      s([[18,30],[44,30]],'tome','門 ひだりなか'),
+      s([[18,44],[44,44]],'tome','門 ひだりした'),
+      s([[56,16],[56,44]],'tome','門 みぎたて'),
+      s([[56,16],[82,16],[82,86],[74,78]],'hane','門 みぎよこおれ はねる'),
+      s([[56,30],[82,30]],'tome','門 みぎなか'),
+      s([[56,44],[82,44]],'tome','門 みぎした'),
+      s([[36,56],[38,80]],'tome','口の ひだり'),
+      s([[36,56],[64,56],[62,80]],'tome','口の よこおれ'),
+      s([[38,78],[62,78]],'tome','口の した')
+    ])
+  ];
+
+  const CHAR_MAP = {};
+  CHAR_DATA.forEach(function(item) { CHAR_MAP[item.char] = item; });
+
+  // =========================================================================
+  // 2. APPLICATION STATE & STORAGE (F-20, F-21, F-22)
+  // =========================================================================
+  const STORAGE_KEY = 'kakijun_progress_v1';
+
+  let progress = loadProgress();
+  let state = {
+    cat: 'hira',
+    rowFilter: 'ぜんぶ',
+    currentChar: 'あ',
+    stage: 1, // 1: なぞる, 2: うすい おてほん, 3: みないで かく
+    showEndings: true,
+    showGrid: true,
+    largeBoard: false,
+    speed: 1,
+    presentationMode: false,
+
+    // User drawing state
+    userStrokes: [], // array of { pts: [[x,y],...] }
+    isDrawing: false,
+    activeStroke: [],
+
+    // Animation state
+    anim: {
+      mode: 'idle', // 'idle' | 'play' | 'step' | 'hint'
+      strokeIdx: 0,
+      t: 0, // 0..1 progress within current stroke
+      lastTime: 0,
+      paused: false,
+      hintStrokeIdx: -1
+    },
+
+    // Quadrant highlight for F-14 position tip
+    highlightQuad: null, // 'tl' | 'tr' | 'bl' | 'br' | 'center' | null
+    highlightTimer: null,
+
+    // Teacher set (F-22)
+    teacherSet: null, // { title: string, chars: string[] }
+    pickerCat: 'hira',
+    pickerSelected: []
+  };
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { cleared: {}, mistakes: {} };
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (e) {}
+  }
+
+  function recordMistake(c) {
+    progress.mistakes[c] = (progress.mistakes[c] || 0) + 1;
+    saveProgress();
+    updateWeakCount();
+    renderCharGrid();
+  }
+
+  function recordClear(c, stage) {
+    const prev = progress.cleared[c] || 0;
+    if (stage > prev) {
+      progress.cleared[c] = stage;
+    }
+    // Gradually reduce mistake count when child clears stage 2 or 3
+    if (stage >= 2 && progress.mistakes[c]) {
+      progress.mistakes[c] = Math.max(0, progress.mistakes[c] - 1);
+    }
+    saveProgress();
+    updateWeakCount();
+    renderCharGrid();
+    updateStageButtons();
+  }
+
+  function getWeakChars() {
+    return CHAR_DATA.filter(function(item) {
+      return (progress.mistakes[item.char] || 0) >= 2;
+    });
+  }
+
+  // =========================================================================
+  // 3. GEOMETRY & RESAMPLING HELPERS (0..100 space)
+  // =========================================================================
+  function dist(a, b) {
+    const dx = a[0] - b[0];
+    const dy = a[1] - b[1];
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function pathLength(pts) {
+    let len = 0;
+    for (let i = 1; i < pts.length; i++) {
+      len += dist(pts[i - 1], pts[i]);
+    }
+    return len;
+  }
+
+  function resample(pts, n) {
+    if (!pts || pts.length === 0) return [];
+    if (pts.length === 1) {
+      const out = [];
+      for (let i = 0; i < n; i++) out.push([pts[0][0], pts[0][1]]);
+      return out;
+    }
+    const total = pathLength(pts);
+    if (total < 0.001) {
+      const out = [];
+      for (let i = 0; i < n; i++) out.push([pts[0][0], pts[0][1]]);
+      return out;
+    }
+    const step = total / (n - 1);
+    const out = [[pts[0][0], pts[0][1]]];
+    let accum = 0;
+    let prev = pts[0];
+    for (let i = 1; i < pts.length; i++) {
+      let cur = pts[i];
+      let d = dist(prev, cur);
+      while (accum + d >= step && out.length < n) {
+        const ratio = (step - accum) / d;
+        const nx = prev[0] + ratio * (cur[0] - prev[0]);
+        const ny = prev[1] + ratio * (cur[1] - prev[1]);
+        out.push([nx, ny]);
+        prev = [nx, ny];
+        d = dist(prev, cur);
+        accum = 0;
+      }
+      accum += d;
+      prev = cur;
+    }
+    while (out.length < n) {
+      const last = pts[pts.length - 1];
+      out.push([last[0], last[1]]);
+    }
+    return out;
+  }
+
+  function avgPointDist(a, b) {
+    let sum = 0;
+    const n = Math.min(a.length, b.length);
+    for (let i = 0; i < n; i++) sum += dist(a[i], b[i]);
+    return sum / n;
+  }
+
+  function avgPointDistRev(a, b) {
+    let sum = 0;
+    const n = Math.min(a.length, b.length);
+    for (let i = 0; i < n; i++) sum += dist(a[n - 1 - i], b[i]);
+    return sum / n;
+  }
+
+  function centroid(pts) {
+    let sx = 0, sy = 0;
+    for (let i = 0; i < pts.length; i++) {
+      sx += pts[i][0];
+      sy += pts[i][1];
+    }
+    return [sx / pts.length, sy / pts.length];
+  }
+
+  function getQuadrantInfo(pt) {
+    const x = pt[0], y = pt[1];
+    if (x >= 38 && x <= 62 && y >= 38 && y <= 62) {
+      return { id: 'center', label: 'まんなか' };
+    }
+    if (x < 50 && y < 50) return { id: 'tl', label: 'ひだりうえ' };
+    if (x >= 50 && y < 50) return { id: 'tr', label: 'みぎうえ' };
+    if (x < 50 && y >= 50) return { id: 'bl', label: 'ひだりした' };
+    return { id: 'br', label: 'みぎした' };
+  }
+
+  // Smooth polyline while preserving sharp corners (折れ >= 65 deg)
+  function buildSmoothPath(pts) {
+    if (pts.length <= 2) return pts.slice();
+    const out = [pts[0]];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+      const v1x = p1[0] - p0[0], v1y = p1[1] - p0[1];
+      const v2x = p2[0] - p1[0], v2y = p2[1] - p1[1];
+      const l1 = Math.hypot(v1x, v1y) || 1;
+      const l2 = Math.hypot(v2x, v2y) || 1;
+      const cosA = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (l1 * l2)));
+      const angleDeg = Math.acos(cosA) * 180 / Math.PI;
+      if (angleDeg >= 65) {
+        // Sharp bend (折れ): keep crisp corner
+        out.push(p1);
+      } else {
+        // Gentle curve: subdivide with quadratic Bezier
+        const m1 = [(p0[0] + p1[0]) * 0.5, (p0[1] + p1[1]) * 0.5];
+        const m2 = [(p1[0] + p2[0]) * 0.5, (p1[1] + p2[1]) * 0.5];
+        const steps = 4;
+        for (let k = 1; k <= steps; k++) {
+          const t = k / steps;
+          const it = 1 - t;
+          const qx = it * it * m1[0] + 2 * it * t * p1[0] + t * t * m2[0];
+          const qy = it * it * m1[1] + 2 * it * t * p1[1] + t * t * m2[1];
+          out.push([qx, qy]);
+        }
+      }
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+
+  // =========================================================================
+  // 4. CANVAS RENDERING (High-DPI, Brush Taper, Tome/Hane/Harai Markers)
+  // =========================================================================
+  const canvas = document.getElementById('board-canvas');
+  const ctx = canvas.getContext('2d');
+  const canvasFrame = document.getElementById('canvas-frame');
+
+  function syncCanvasSize() {
+    const rect = canvasFrame.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const size = Math.max(240, Math.round(rect.width * dpr));
+    if (canvas.width !== size || canvas.height !== size) {
+      canvas.width = size;
+      canvas.height = size;
+    }
+    renderBoard();
+  }
+
+  function toPx(pt) {
+    return [pt[0] / 100 * canvas.width, pt[1] / 100 * canvas.height];
+  }
+
+  function drawGrid() {
+    if (!state.showGrid) return;
+    const w = canvas.width, h = canvas.height;
+
+    // Quadrant highlight for F-14 position hint
+    if (state.highlightQuad) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.24)';
+      if (state.highlightQuad === 'tl') ctx.fillRect(0, 0, w / 2, h / 2);
+      else if (state.highlightQuad === 'tr') ctx.fillRect(w / 2, 0, w / 2, h / 2);
+      else if (state.highlightQuad === 'bl') ctx.fillRect(0, h / 2, w / 2, h / 2);
+      else if (state.highlightQuad === 'br') ctx.fillRect(w / 2, h / 2, w / 2, h / 2);
+      else if (state.highlightQuad === 'center') ctx.fillRect(w * 0.25, h * 0.25, w * 0.5, h * 0.5);
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.strokeStyle = '#E6B8AF';
+    ctx.lineWidth = Math.max(1.5, w * 0.003);
+    ctx.setLineDash([w * 0.018, w * 0.014]);
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 0);
+    ctx.lineTo(w / 2, h);
+    ctx.moveTo(0, h / 2);
+    ctx.lineTo(w, h / 2);
+    ctx.stroke();
+
+    // Subtle inner margin box
+    ctx.strokeStyle = 'rgba(212, 185, 150, 0.45)';
+    ctx.setLineDash([w * 0.01, w * 0.012]);
+    const m = w * 0.1;
+    ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+    ctx.restore();
+  }
+
+  // Draw a brush-like stroke with natural taper for harai
+  function drawBrushStroke(pts, options) {
+    const smooth = buildSmoothPath(pts);
+    if (smooth.length < 2) return;
+    const w = canvas.width;
+    const baseWidth = (options.widthRatio || 0.044) * w;
+    const endType = options.end || 'tome';
+    const progressRatio = options.progress !== undefined ? options.progress : 1;
+
+    // Resample densely for smooth taper & partial animation
+    const dense = resample(smooth, 48);
+    const limitIdx = Math.max(1, Math.floor((dense.length - 1) * progressRatio));
+
+    ctx.save();
+    ctx.strokeStyle = options.color || '#1F2937';
+    ctx.fillStyle = options.color || '#1F2937';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    for (let i = 1; i <= limitIdx; i++) {
+      const p0 = toPx(dense[i - 1]);
+      const p1 = toPx(dense[i]);
+      const u = i / (dense.length - 1);
+      let widthFactor = 1.0;
+
+      // Slight entry swell
+      if (u < 0.08) widthFactor = 0.85 + (u / 0.08) * 0.2;
+      // Harai taper at last 32%
+      if (endType === 'harai' && u > 0.68) {
+        const k = (u - 0.68) / 0.32;
+        widthFactor = Math.max(0.18, 1.0 - k * 0.82);
+      } else if (endType === 'hane' && u > 0.84) {
+        const k = (u - 0.84) / 0.16;
+        widthFactor = Math.max(0.45, 1.0 - k * 0.55);
+      }
+
+      ctx.lineWidth = baseWidth * widthFactor;
+      ctx.beginPath();
+      ctx.moveTo(p0[0], p0[1]);
+      ctx.lineTo(p1[0], p1[1]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawStrokeNumberBadge(pt, num, isCurrent) {
+    const p = toPx(pt);
+    const r = canvas.width * (isCurrent ? 0.036 : 0.025);
+    ctx.save();
+    if (isCurrent) {
+      // Pulsing outer ring
+      const pulse = 1 + 0.16 * Math.sin(Date.now() / 220);
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], r * 1.45 * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(229, 57, 53, 0.22)';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
+    ctx.fillStyle = isCurrent ? '#E53935' : '#64748B';
+    ctx.fill();
+    ctx.lineWidth = canvas.width * 0.004;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 ' + Math.round(r * 1.25) + 'px ' + getComputedStyle(document.body).fontFamily;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(num), p[0], p[1] + 1);
+    ctx.restore();
+  }
+
+  function drawEndingMarker(stroke) {
+    if (!state.showEndings) return;
+    const pts = stroke.pts;
+    const last = toPx(pts[pts.length - 1]);
+    const r = canvas.width * 0.022;
+    let color = '#2563EB';
+    let symbol = '●';
+    if (stroke.end === 'hane') { color = '#EA580C'; symbol = '⤴'; }
+    else if (stroke.end === 'harai') { color = '#059669'; symbol = '↘'; }
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(last[0], last[1], r * 1.15, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.lineWidth = canvas.width * 0.004;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.fillStyle = color;
+    ctx.font = '700 ' + Math.round(r * 1.35) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(symbol, last[0], last[1] + 1);
+    ctx.restore();
+  }
+
+  function renderBoard() {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    drawGrid();
+
+    const item = CHAR_MAP[state.currentChar];
+    if (!item) return;
+    const strokes = item.strokes;
+    const nextIdx = state.userStrokes.length;
+
+    // 1. Guide strokes depending on animation mode or practice stage
+    if (state.anim.mode === 'play' || state.anim.mode === 'step') {
+      // Faint full character underneath
+      for (let i = 0; i < strokes.length; i++) {
+        drawBrushStroke(strokes[i].pts, {
+          color: 'rgba(148, 163, 184, 0.25)',
+          end: strokes[i].end,
+          widthRatio: 0.048
+        });
+      }
+      // Draw completed animated strokes
+      for (let i = 0; i < state.anim.strokeIdx; i++) {
+        drawBrushStroke(strokes[i].pts, {
+          color: '#1F2937',
+          end: strokes[i].end,
+          widthRatio: 0.048
+        });
+        drawEndingMarker(strokes[i]);
+      }
+      // Draw currently animating stroke
+      if (state.anim.strokeIdx < strokes.length) {
+        const cur = strokes[state.anim.strokeIdx];
+        drawBrushStroke(cur.pts, {
+          color: '#E53935',
+          end: cur.end,
+          widthRatio: 0.052,
+          progress: state.anim.t
+        });
+        if (state.anim.t >= 0.95) drawEndingMarker(cur);
+      }
+      // Number badges for all strokes up to current
+      for (let i = 0; i <= Math.min(state.anim.strokeIdx, strokes.length - 1); i++) {
+        drawStrokeNumberBadge(strokes[i].pts[0], i + 1, i === state.anim.strokeIdx);
+      }
+      return;
+    }
+
+    // Practice mode rendering
+    if (state.stage === 1 || state.stage === 2) {
+      const guideColor = state.stage === 1
+        ? 'rgba(148, 163, 184, 0.36)'
+        : 'rgba(148, 163, 184, 0.14)';
+      for (let i = 0; i < strokes.length; i++) {
+        drawBrushStroke(strokes[i].pts, {
+          color: guideColor,
+          end: strokes[i].end,
+          widthRatio: 0.052
+        });
+      }
+      if (state.stage === 1) {
+        for (let i = 0; i < strokes.length; i++) {
+          if (i >= nextIdx) drawEndingMarker(strokes[i]);
+        }
+      }
+    }
+
+    // Hint animation for a specific stroke (after mistake)
+    if (state.anim.mode === 'hint' && state.anim.hintStrokeIdx >= 0 && state.anim.hintStrokeIdx < strokes.length) {
+      const hs = strokes[state.anim.hintStrokeIdx];
+      drawBrushStroke(hs.pts, {
+        color: 'rgba(229, 57, 53, 0.72)',
+        end: hs.end,
+        widthRatio: 0.052,
+        progress: state.anim.t
+      });
+    }
+
+    // 2. User's completed strokes
+    for (let i = 0; i < state.userStrokes.length; i++) {
+      const uStroke = state.userStrokes[i];
+      const expected = strokes[i];
+      drawBrushStroke(uStroke.pts, {
+        color: '#1E293B',
+        end: expected ? expected.end : 'tome',
+        widthRatio: 0.044
+      });
+    }
+
+    // 3. Currently active live user stroke
+    if (state.isDrawing && state.activeStroke.length >= 2) {
+      ctx.save();
+      ctx.strokeStyle = '#2563EB';
+      ctx.lineWidth = w * 0.044;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      const p0 = toPx(state.activeStroke[0]);
+      ctx.moveTo(p0[0], p0[1]);
+      for (let i = 1; i < state.activeStroke.length; i++) {
+        const pi = toPx(state.activeStroke[i]);
+        ctx.lineTo(pi[0], pi[1]);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 4. Current stroke start number cue (Stage 1 always, Stage 2 subtle, Stage 3 only during hint)
+    if (nextIdx < strokes.length) {
+      if (state.stage === 1 || state.anim.mode === 'hint') {
+        drawStrokeNumberBadge(strokes[nextIdx].pts[0], nextIdx + 1, true);
+      } else if (state.stage === 2) {
+        drawStrokeNumberBadge(strokes[nextIdx].pts[0], nextIdx + 1, false);
+      }
+    }
+  }
+
+  // =========================================================================
+  // 5. ANIMATION LOOP (F-02, F-03 + Hint Animation)
+  // =========================================================================
+  function tickAnimation(now) {
+    const item = CHAR_MAP[state.currentChar];
+    if (!item) {
+      requestAnimationFrame(tickAnimation);
+      return;
+    }
+
+    if (state.anim.mode === 'play' && !state.anim.paused) {
+      const dt = Math.min(0.08, (now - (state.anim.lastTime || now)) / 1000);
+      state.anim.lastTime = now;
+      const stroke = item.strokes[state.anim.strokeIdx];
+      const len = stroke ? Math.max(18, pathLength(stroke.pts)) : 40;
+      const duration = (len / 58) / state.speed;
+      state.anim.t += dt / Math.max(0.28, duration);
+      if (state.anim.t >= 1.25) {
+        if (state.anim.strokeIdx < item.strokes.length - 1) {
+          state.anim.strokeIdx++;
+          state.anim.t = 0;
+          updateAnimFeedback();
+        } else {
+          // Finished demo playback
+          state.anim.t = 1;
+          state.anim.paused = true;
+          updatePlayButton();
+          setFeedback('おてほんを みたよ！ じぶんでも なぞってみよう', 'ok');
+        }
+      }
+      renderBoard();
+    } else if (state.anim.mode === 'step') {
+      const dt = Math.min(0.08, (now - (state.anim.lastTime || now)) / 1000);
+      state.anim.lastTime = now;
+      if (state.anim.t < 1) {
+        state.anim.t = Math.min(1, state.anim.t + dt * 1.4 * state.speed);
+        renderBoard();
+      }
+    } else if (state.anim.mode === 'hint') {
+      const dt = Math.min(0.08, (now - (state.anim.lastTime || now)) / 1000);
+      state.anim.lastTime = now;
+      state.anim.t += dt * 1.25;
+      if (state.anim.t >= 1.35) {
+        state.anim.mode = 'idle';
+        state.anim.hintStrokeIdx = -1;
+      }
+      renderBoard();
+    } else if (state.stage === 1 && state.userStrokes.length < item.strokes.length) {
+      // Gentle pulse on start badge
+      renderBoard();
+    }
+
+    requestAnimationFrame(tickAnimation);
+  }
+
+  function startPlayDemo() {
+    hideHanamaru();
+    if (state.anim.mode === 'play' && !state.anim.paused) {
+      state.anim.paused = true;
+      updatePlayButton();
+      return;
+    }
+    if (state.anim.mode === 'play' && state.anim.paused && state.anim.t < 1) {
+      state.anim.paused = false;
+      state.anim.lastTime = performance.now();
+      updatePlayButton();
+      return;
+    }
+    state.anim.mode = 'play';
+    state.anim.strokeIdx = 0;
+    state.anim.t = 0;
+    state.anim.paused = false;
+    state.anim.lastTime = performance.now();
+    updatePlayButton();
+    updateAnimFeedback();
+    renderBoard();
+  }
+
+  function stopDemo() {
+    if (state.anim.mode === 'play' || state.anim.mode === 'step') {
+      state.anim.mode = 'idle';
+      state.anim.paused = false;
+      updatePlayButton();
+    }
+  }
+
+  function stepDemo(delta) {
+    hideHanamaru();
+    const item = CHAR_MAP[state.currentChar];
+    if (!item) return;
+    if (state.anim.mode !== 'step' && state.anim.mode !== 'play') {
+      state.anim.mode = 'step';
+      state.anim.strokeIdx = delta > 0 ? 0 : item.strokes.length - 1;
+    } else {
+      state.anim.mode = 'step';
+      state.anim.strokeIdx = Math.max(0, Math.min(item.strokes.length - 1, state.anim.strokeIdx + delta));
+    }
+    state.anim.t = 0;
+    state.anim.paused = false;
+    state.anim.lastTime = performance.now();
+    updatePlayButton();
+    updateAnimFeedback();
+    renderBoard();
+  }
+
+  function triggerHintAnimation(strokeIdx) {
+    state.anim.mode = 'hint';
+    state.anim.hintStrokeIdx = strokeIdx;
+    state.anim.t = 0;
+    state.anim.lastTime = performance.now();
+  }
+
+  function flashQuadrant(quadId) {
+    state.highlightQuad = quadId;
+    if (state.highlightTimer) clearTimeout(state.highlightTimer);
+    state.highlightTimer = setTimeout(function() {
+      state.highlightQuad = null;
+      renderBoard();
+    }, 1800);
+  }
+
+  function updateAnimFeedback() {
+    const item = CHAR_MAP[state.currentChar];
+    if (!item) return;
+    const idx = state.anim.strokeIdx;
+    const st = item.strokes[idx];
+    if (!st) return;
+    const endLabel = st.end === 'hane' ? '⤴はね' : (st.end === 'harai' ? '↘はらい' : '●とめ');
+    setFeedback((idx + 1) + 'かくめ：' + (st.dir || 'おてほんの とおりに') + '（' + endLabel + '）', 'info');
+  }
+
+  function updatePlayButton() {
+    const btn = document.getElementById('btn-play');
+    if (state.anim.mode === 'play' && !state.anim.paused) {
+      btn.textContent = '⏸ とめる';
+    } else {
+      btn.textContent = '▶ おてほんを みる';
+    }
+  }
+
+  // =========================================================================
+  // 6. REAL-TIME STROKE EVALUATION (F-11, F-12, F-13, F-14, < 50ms)
+  // =========================================================================
+  function evaluateUserStroke(rawPts) {
+    const item = CHAR_MAP[state.currentChar];
+    if (!item) return;
+    const strokes = item.strokes;
+    const i = state.userStrokes.length;
+    if (i >= strokes.length) return;
+
+    const exp = strokes[i];
+    const expSmooth = buildSmoothPath(exp.pts);
+    const expLen = pathLength(expSmooth);
+    const userLen = pathLength(rawPts);
+
+    // Ignore accidental tiny taps
+    const minLen = expLen < 12 ? 1.5 : 4.0;
+    if (userLen < minLen) return;
+
+    const N = 24;
+    const uRes = resample(rawPts, N);
+    const eRes = resample(expSmooth, N);
+
+    const dFwd = avgPointDist(uRes, eRes);
+    const dRev = avgPointDistRev(uRes, eRes);
+    const expQuad = getQuadrantInfo(exp.pts[0]);
+
+    // F-11: Stroke Order Check — did user draw a later stroke j > i?
+    let bestLaterIdx = -1;
+    let bestLaterDist = Infinity;
+    for (let j = i + 1; j < strokes.length; j++) {
+      const lRes = resample(buildSmoothPath(strokes[j].pts), N);
+      const dj = Math.min(avgPointDist(uRes, lRes), avgPointDistRev(uRes, lRes));
+      if (dj < bestLaterDist) {
+        bestLaterDist = dj;
+        bestLaterIdx = j;
+      }
+    }
+    if (bestLaterIdx !== -1 && bestLaterDist < 15 && bestLaterDist + 5.5 < Math.min(dFwd, dRev)) {
+      recordMistake(item.char);
+      flashQuadrant(expQuad.id);
+      triggerHintAnimation(i);
+      setFeedback((i + 1) + 'かくめは ここ（' + expQuad.label + '）から かこう！', 'warn');
+      return;
+    }
+
+    // F-12: Stroke Direction Check (for non-dot strokes)
+    if (expLen >= 11 && dRev + 4.5 < dFwd && dRev < 26) {
+      recordMistake(item.char);
+      flashQuadrant(expQuad.id);
+      triggerHintAnimation(i);
+      setFeedback('むきが ぎゃくだよ！ はじまりの まるから かこう', 'warn');
+      return;
+    }
+
+    // F-14: Position / Shape Deviation Check
+    const baseTol = state.stage === 1 ? 23 : (state.stage === 2 ? 27 : 32);
+    // Allow a bit more room for complex multi-loop hiragana strokes
+    const tol = expLen > 95 ? baseTol + 6 : baseTol;
+    const startDist = dist(uRes[0], eRes[0]);
+    const centDist = dist(centroid(uRes), centroid(eRes));
+
+    if (dFwd > tol || (startDist > tol + 10 && centDist > tol)) {
+      recordMistake(item.char);
+      flashQuadrant(expQuad.id);
+      triggerHintAnimation(i);
+      setFeedback('ばしょが ずれたよ！ ' + expQuad.label + 'の へんから かこう', 'warn');
+      return;
+    }
+
+    // Stroke Accepted!
+    state.userStrokes.push({ pts: rawPts });
+    updateStrokeProgress();
+
+    // F-13: Gentle とめ・はね・はらい Analysis
+    const endTip = analyzeStrokeEnding(uRes, exp.end, userLen, expLen);
+
+    if (state.userStrokes.length >= strokes.length) {
+      // Character completed!
+      recordClear(item.char, state.stage);
+      if (endTip) {
+        setFeedback('かけたよ！ ' + endTip, 'ok');
+      } else {
+        setFeedback('ぜんぶ かけたよ！ すごいね！', 'ok');
+      }
+      showHanamaru();
+    } else {
+      const nextNum = state.userStrokes.length + 1;
+      const nextSt = strokes[state.userStrokes.length];
+      if (endTip) {
+        setFeedback(endTip + '　つぎは ' + nextNum + 'かくめ！', 'ok');
+      } else {
+        setFeedback('ばっちり！ つぎは ' + nextNum + 'かくめ（' + (nextSt.dir || '') + '）', 'ok');
+      }
+    }
+    renderBoard();
+  }
+
+  // Gentle ending check: never fails the child harshly, only gives friendly tip
+  function analyzeStrokeEnding(uRes, expectedEnd, userLen, expLen) {
+    const n = uRes.length;
+    if (n < 8) return '';
+    // Direction vector of main tail (from 60% to 82%) vs final tip (82% to 100%)
+    const a = uRes[Math.floor(n * 0.58)];
+    const b = uRes[Math.floor(n * 0.82)];
+    const c = uRes[n - 1];
+    const v1x = b[0] - a[0], v1y = b[1] - a[1];
+    const v2x = c[0] - b[0], v2y = c[1] - b[1];
+    const l1 = Math.hypot(v1x, v1y) || 0.001;
+    const l2 = Math.hypot(v2x, v2y) || 0.001;
+    const cosA = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (l1 * l2)));
+    const turnDeg = Math.acos(cosA) * 180 / Math.PI;
+
+    if (expectedEnd === 'hane') {
+      if (turnDeg < 38) {
+        return 'いいね！ つぎは さいごを きゅっと ⤴はねてみよう';
+      }
+    } else if (expectedEnd === 'harai') {
+      if (userLen < expLen * 0.62) {
+        return 'いいね！ つぎは さいごを すっと ↘はらってみよう';
+      }
+    } else if (expectedEnd === 'tome') {
+      if (turnDeg > 85 && l2 > 4.5) {
+        return 'いいね！ つぎは さいごを ぴたっと ●とめてみよう';
+      }
+    }
+    return '';
+  }
+
+  // =========================================================================
+  // 7. POINTER EVENTS (Finger, Stylus, Mouse — touch-action: none)
+  // =========================================================================
+  function getNormPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    return [Math.max(0, Math.min(100, x)), Math.max(0, Math.min(100, y))];
+  }
+
+  canvas.addEventListener('pointerdown', function(e) {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    e.preventDefault();
+    stopDemo();
+    hideHanamaru();
+    canvas.setPointerCapture(e.pointerId);
+    state.isDrawing = true;
+    state.activeStroke = [getNormPoint(e)];
+    renderBoard();
+  });
+
+  canvas.addEventListener('pointermove', function(e) {
+    if (!state.isDrawing) return;
+    e.preventDefault();
+    const pt = getNormPoint(e);
+    const last = state.activeStroke[state.activeStroke.length - 1];
+    if (!last || dist(last, pt) >= 0.9) {
+      state.activeStroke.push(pt);
+      renderBoard();
+    }
+  });
+
+  function finishPointer(e) {
+    if (!state.isDrawing) return;
+    e.preventDefault();
+    state.isDrawing = false;
+    const strokePts = state.activeStroke.slice();
+    state.activeStroke = [];
+    evaluateUserStroke(strokePts);
+    renderBoard();
+  }
+
+  canvas.addEventListener('pointerup', finishPointer);
+  canvas.addEventListener('pointercancel', finishPointer);
+
+  // =========================================================================
+  // 8. UI RENDERING & NAVIGATION
+  // =========================================================================
+  function getVisibleChars() {
+    let list = [];
+    if (state.cat === 'weak') {
+      list = getWeakChars();
+    } else if (state.cat === 'set' && state.teacherSet) {
+      list = state.teacherSet.chars.map(function(c) { return CHAR_MAP[c]; }).filter(Boolean);
+    } else {
+      list = CHAR_DATA.filter(function(item) { return item.cat === state.cat; });
+    }
+    if (state.rowFilter !== 'ぜんぶ' && state.cat !== 'weak' && state.cat !== 'set') {
+      list = list.filter(function(item) { return item.row === state.rowFilter; });
+    }
+    return list;
+  }
+
+  function renderRowFilters() {
+    const container = document.getElementById('row-filters');
+    container.innerHTML = '';
+    if (state.cat === 'weak' || state.cat === 'set') return;
+
+    const rows = ['ぜんぶ'];
+    CHAR_DATA.forEach(function(item) {
+      if (item.cat === state.cat && rows.indexOf(item.row) === -1) {
+        rows.push(item.row);
+      }
+    });
+
+    if (rows.indexOf(state.rowFilter) === -1) state.rowFilter = 'ぜんぶ';
+
+    rows.forEach(function(rowName) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'row-pill' + (state.rowFilter === rowName ? ' active' : '');
+      btn.textContent = rowName;
+      btn.addEventListener('click', function() {
+        state.rowFilter = rowName;
+        renderRowFilters();
+        renderCharGrid();
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function renderCharGrid() {
+    const grid = document.getElementById('char-grid');
+    grid.innerHTML = '';
+    const list = getVisibleChars();
+
+    if (list.length === 0) {
+      const msg = document.createElement('div');
+      msg.style.gridColumn = '1 / -1';
+      msg.style.padding = '24px 10px';
+      msg.style.textAlign = 'center';
+      msg.style.color = 'var(--ink-soft)';
+      msg.textContent = state.cat === 'weak'
+        ? 'にがてな もじは まだ ないよ！ すごいね！'
+        : 'もじが ありません';
+      grid.appendChild(msg);
+      return;
+    }
+
+    list.forEach(function(item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'char-tile' + (item.char === state.currentChar ? ' active' : '');
+      const cleared = progress.cleared[item.char] || 0;
+      const weak = (progress.mistakes[item.char] || 0) >= 2;
+      const badge = cleared >= 3 ? '👑' : (cleared === 2 ? '◎' : (cleared === 1 ? '★' : ''));
+
+      btn.innerHTML =
+        (weak ? '<span class="tile-weak">!</span>' : '') +
+        (badge ? '<span class="tile-status">' + badge + '</span>' : '') +
+        '<span>' + item.char + '</span>' +
+        '<span class="tile-strokes">' + item.strokes.length + 'かく</span>';
+
+      btn.addEventListener('click', function() {
+        selectChar(item.char);
+      });
+      grid.appendChild(btn);
+    });
+
+    // Update overall summary
+    const total = CHAR_DATA.length;
+    const doneCount = Object.keys(progress.cleared).filter(function(k) { return progress.cleared[k] > 0; }).length;
+    document.getElementById('progress-summary').textContent = 'できた もじ：' + doneCount + ' / ' + total;
+  }
+
+  function updateWeakCount() {
+    document.getElementById('weak-count').textContent = String(getWeakChars().length);
+  }
+
+  function selectChar(c) {
+    if (!CHAR_MAP[c]) return;
+    state.currentChar = c;
+    state.userStrokes = [];
+    state.activeStroke = [];
+    state.highlightQuad = null;
+    stopDemo();
+    hideHanamaru();
+
+    const item = CHAR_MAP[c];
+    document.getElementById('info-char').textContent = item.char;
+    document.getElementById('info-yomi').textContent = 'よみ：' + item.yomi + '（' + item.strokes.length + 'かく）';
+    document.getElementById('info-words').textContent = 'ことば：' + item.words;
+
+    updateStageButtons();
+    updateStrokeProgress();
+    setInitialFeedback();
+    renderCharGrid();
+    renderBoard();
+  }
+
+  function setStage(st) {
+    state.stage = st;
+    state.userStrokes = [];
+    state.activeStroke = [];
+    stopDemo();
+    hideHanamaru();
+    updateStageButtons();
+    updateStrokeProgress();
+    setInitialFeedback();
+    renderBoard();
+  }
+
+  function updateStageButtons() {
+    const cleared = progress.cleared[state.currentChar] || 0;
+    [1, 2, 3].forEach(function(n) {
+      const btn = document.getElementById('stage-' + n);
+      btn.classList.toggle('active', state.stage === n);
+      btn.classList.toggle('cleared', cleared >= n);
+    });
+  }
+
+  function updateStrokeProgress() {
+    const item = CHAR_MAP[state.currentChar];
+    if (!item) return;
+    document.getElementById('stroke-progress').textContent = state.userStrokes.length + ' / ' + item.strokes.length + ' かく';
+  }
+
+  function setFeedback(text, kind) {
+    const bar = document.getElementById('feedback-bar');
+    bar.classList.remove('warn', 'ok');
+    if (kind === 'warn') bar.classList.add('warn');
+    else if (kind === 'ok') bar.classList.add('ok');
+    document.getElementById('feedback-text').textContent = text;
+  }
+
+  function setInitialFeedback() {
+    const item = CHAR_MAP[state.currentChar];
+    if (!item) return;
+    const first = item.strokes[0];
+    if (state.stage === 1) {
+      setFeedback('1かくめの まるから なぞってみよう！（' + (first.dir || '') + '）', 'info');
+    } else if (state.stage === 2) {
+      setFeedback('うすい おてほんを たよりに かいてみよう！', 'info');
+    } else {
+      setFeedback('おてほんを みないで かいてみよう！', 'info');
+    }
+  }
+
+  function showHanamaru() {
+    const overlay = document.getElementById('hanamaru-overlay');
+    const msg = document.getElementById('hanamaru-msg');
+    const sub = document.getElementById('hanamaru-sub');
+    const nextStageBtn = document.getElementById('btn-next-stage');
+
+    if (state.stage === 1) {
+      msg.textContent = 'よく できました！ はなまる！';
+      sub.textContent = 'つぎは「② うすい おてほん」に ちょうせんしよう！';
+      nextStageBtn.style.display = 'inline-flex';
+      nextStageBtn.textContent = '⭐ ② うすい おてほんへ';
+    } else if (state.stage === 2) {
+      msg.textContent = 'すばらしい！ はなまる！';
+      sub.textContent = 'つぎは「③ みないで かく」に ちょうせんしよう！';
+      nextStageBtn.style.display = 'inline-flex';
+      nextStageBtn.textContent = '👑 ③ みないで かくへ';
+    } else {
+      msg.textContent = 'かんぺき！ マスター はなまる！';
+      sub.textContent = 'みないで じょうずに かけたね！';
+      nextStageBtn.style.display = 'none';
+    }
+    overlay.classList.add('show');
+  }
+
+  function hideHanamaru() {
+    document.getElementById('hanamaru-overlay').classList.remove('show');
+  }
+
+  function moveChar(delta) {
+    const list = getVisibleChars();
+    if (list.length === 0) return;
+    const idx = list.findIndex(function(item) { return item.char === state.currentChar; });
+    const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+    selectChar(list[nextIdx].char);
+  }
+
+  // =========================================================================
+  // 9. WEB SPEECH API (F-05, gracefully disabled if unsupported)
+  // =========================================================================
+  const speakBtn = document.getElementById('btn-speak');
+  if (!('speechSynthesis' in window)) {
+    speakBtn.style.display = 'none';
+  } else {
+    speakBtn.addEventListener('click', function() {
+      const item = CHAR_MAP[state.currentChar];
+      if (!item) return;
+      try {
+        window.speechSynthesis.cancel();
+        const text = item.yomi.split('・')[0] + '。' + item.words.replace(/・/g, '、');
+        const uttr = new SpeechSynthesisUtterance(text);
+        uttr.lang = 'ja-JP';
+        uttr.rate = 0.85;
+        window.speechSynthesis.speak(uttr);
+      } catch (e) {}
+    });
+  }
+
+  // =========================================================================
+  // 10. TEACHER SET & URL HASH SHARING (F-22)
+  // =========================================================================
+  function encodeTeacherSet(title, chars) {
+    const payload = (title || 'れんしゅう') + '|' + chars.join('');
+    return encodeURIComponent(payload);
+  }
+
+  function decodeTeacherSet(code) {
+    try {
+      const clean = code.replace(/^#?set=/, '').trim();
+      const decoded = decodeURIComponent(clean);
+      const sep = decoded.indexOf('|');
+      let title = 'せんせいセット';
+      let charStr = decoded;
+      if (sep !== -1) {
+        title = decoded.slice(0, sep) || 'せんせいセット';
+        charStr = decoded.slice(sep + 1);
+      }
+      const chars = Array.from(charStr).filter(function(c) { return !!CHAR_MAP[c]; });
+      if (chars.length === 0) return null;
+      return { title: title, chars: chars };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applyTeacherSet(setObj, updateHash) {
+    if (!setObj || !setObj.chars.length) return;
+    state.teacherSet = setObj;
+    const tab = document.getElementById('tab-set');
+    tab.style.display = 'flex';
+    document.getElementById('tab-set-title').textContent = setObj.title;
+    document.getElementById('set-count').textContent = String(setObj.chars.length);
+
+    if (updateHash) {
+      const code = encodeTeacherSet(setObj.title, setObj.chars);
+      try { location.hash = 'set=' + code; } catch (e) {}
+    }
+
+    switchCategory('set');
+    selectChar(setObj.chars[0]);
+  }
+
+  function renderTeacherPicker() {
+    const grid = document.getElementById('picker-grid');
+    grid.innerHTML = '';
+    const list = CHAR_DATA.filter(function(item) { return item.cat === state.pickerCat; });
+    list.forEach(function(item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'picker-char' + (state.pickerSelected.indexOf(item.char) !== -1 ? ' selected' : '');
+      btn.textContent = item.char;
+      btn.addEventListener('click', function() {
+        const idx = state.pickerSelected.indexOf(item.char);
+        if (idx === -1) state.pickerSelected.push(item.char);
+        else state.pickerSelected.splice(idx, 1);
+        document.getElementById('picker-selected-count').textContent = String(state.pickerSelected.length);
+        btn.classList.toggle('selected', idx === -1);
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('picker-selected-count').textContent = String(state.pickerSelected.length);
+  }
+
+  function checkHashOnLoad() {
+    if (location.hash && location.hash.indexOf('#set=') === 0) {
+      const parsed = decodeTeacherSet(location.hash);
+      if (parsed) applyTeacherSet(parsed, false);
+    }
+  }
+
+  // =========================================================================
+  // 11. PRINT WORKSHEET GENERATOR (F-24)
+  // =========================================================================
+  function buildSvgGuide(item, mode) {
+    // mode: 'numbered' | 'trace' | 'blank'
+    let svg = '<svg viewBox="0 0 100 100">';
+    // Crosshair
+    svg += '<line x1="50" y1="0" x2="50" y2="100" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3,3"/>';
+    svg += '<line x1="0" y1="50" x2="100" y2="50" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3,3"/>';
+
+    if (mode === 'numbered' || mode === 'trace') {
+      const strokeColor = mode === 'numbered' ? '#1F2937' : '#CBD5E1';
+      item.strokes.forEach(function(st) {
+        const pts = buildSmoothPath(st.pts);
+        const d = pts.map(function(p, idx) {
+          return (idx === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1);
+        }).join(' ');
+        svg += '<path d="' + d + '" fill="none" stroke="' + strokeColor + '" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>';
+      });
+    }
+
+    if (mode === 'numbered') {
+      item.strokes.forEach(function(st, idx) {
+        const p = st.pts[0];
+        svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.6" fill="#E53935" stroke="#FFFFFF" stroke-width="0.9"/>';
+        svg += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 1.8).toFixed(1) + '" font-size="5.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">' + (idx + 1) + '</text>';
+      });
+    }
+
+    svg += '</svg>';
+    return svg;
+  }
+
+  function printChars(chars, sheetTitle) {
+    const sheet = document.getElementById('print-sheet');
+    let html = '<div class="print-header">' +
+      '<div class="print-title">' + sheetTitle + '</div>' +
+      '<div class="print-name">なまえ：＿＿＿＿＿＿＿＿＿＿＿＿</div>' +
+      '</div>';
+
+    chars.forEach(function(c) {
+      const item = CHAR_MAP[c];
+      if (!item) return;
+      html += '<div class="print-row">' +
+        '<div class="print-row-meta">【' + item.char + '】　よみ：' + item.yomi + '（' + item.strokes.length + 'かく）　ことば：' + item.words + '</div>' +
+        '<div class="print-boxes">' +
+        '<div class="print-box">' + buildSvgGuide(item, 'numbered') + '</div>' +
+        '<div class="print-box">' + buildSvgGuide(item, 'trace') + '</div>' +
+        '<div class="print-box">' + buildSvgGuide(item, 'trace') + '</div>' +
+        '<div class="print-box">' + buildSvgGuide(item, 'blank') + '</div>' +
+        '<div class="print-box">' + buildSvgGuide(item, 'blank') + '</div>' +
+        '<div class="print-box">' + buildSvgGuide(item, 'blank') + '</div>' +
+        '</div></div>';
+    });
+
+    sheet.innerHTML = html;
+    document.getElementById('print-modal').classList.remove('open');
+    window.print();
+  }
+
+  // =========================================================================
+  // 12. EVENT LISTENERS
+  // =========================================================================
+  function switchCategory(cat) {
+    state.cat = cat;
+    state.rowFilter = 'ぜんぶ';
+    document.querySelectorAll('#cat-tabs .cat-tab').forEach(function(t) {
+      t.classList.toggle('active', t.getAttribute('data-cat') === cat);
+    });
+    renderRowFilters();
+    renderCharGrid();
+    const list = getVisibleChars();
+    if (list.length > 0 && list.every(function(it) { return it.char !== state.currentChar; })) {
+      selectChar(list[0].char);
+    }
+  }
+
+  document.querySelectorAll('#cat-tabs .cat-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      switchCategory(tab.getAttribute('data-cat'));
+    });
+  });
+
+  [1, 2, 3].forEach(function(n) {
+    document.getElementById('stage-' + n).addEventListener('click', function() {
+      setStage(n);
+    });
+  });
+
+  document.getElementById('btn-play').addEventListener('click', startPlayDemo);
+  document.getElementById('btn-step-back').addEventListener('click', function() { stepDemo(-1); });
+  document.getElementById('btn-step-fwd').addEventListener('click', function() { stepDemo(1); });
+
+  document.querySelectorAll('.speed-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      state.speed = parseFloat(btn.getAttribute('data-speed')) || 1;
+      document.querySelectorAll('.speed-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  document.getElementById('btn-undo').addEventListener('click', function() {
+    stopDemo();
+    hideHanamaru();
+    if (state.userStrokes.length > 0) {
+      state.userStrokes.pop();
+      updateStrokeProgress();
+      setFeedback('1かく けしたよ。 もういちど かいてみよう！', 'info');
+      renderBoard();
+    }
+  });
+
+  document.getElementById('btn-clear').addEventListener('click', function() {
+    stopDemo();
+    hideHanamaru();
+    state.userStrokes = [];
+    updateStrokeProgress();
+    setInitialFeedback();
+    renderBoard();
+  });
+
+  document.getElementById('btn-toggle-endings').addEventListener('click', function() {
+    state.showEndings = !state.showEndings;
+    this.classList.toggle('active', state.showEndings);
+    document.getElementById('ending-legend').style.display = state.showEndings ? 'flex' : 'none';
+    renderBoard();
+  });
+
+  document.getElementById('btn-toggle-grid').addEventListener('click', function() {
+    state.showGrid = !state.showGrid;
+    this.classList.toggle('active', state.showGrid);
+    renderBoard();
+  });
+
+  document.getElementById('btn-toggle-size').addEventListener('click', function() {
+    state.largeBoard = !state.largeBoard;
+    this.classList.toggle('active', state.largeBoard);
+    canvasFrame.classList.toggle('size-large', state.largeBoard);
+    syncCanvasSize();
+  });
+
+  document.getElementById('btn-prev-char').addEventListener('click', function() { moveChar(-1); });
+  document.getElementById('btn-next-char').addEventListener('click', function() { moveChar(1); });
+
+  document.getElementById('btn-retry-stage').addEventListener('click', function() {
+    setStage(state.stage);
+  });
+  document.getElementById('btn-next-stage').addEventListener('click', function() {
+    if (state.stage < 3) setStage(state.stage + 1);
+  });
+  document.getElementById('btn-celebrate-next').addEventListener('click', function() {
+    moveChar(1);
+  });
+
+  document.getElementById('btn-reset-progress').addEventListener('click', function() {
+    if (confirm('これまでの れんしゅう きろくを ぜんぶ けしますか？')) {
+      progress = { cleared: {}, mistakes: {} };
+      saveProgress();
+      updateWeakCount();
+      updateStageButtons();
+      renderCharGrid();
+    }
+  });
+
+  // Presentation Mode (F-23)
+  document.getElementById('btn-presentation').addEventListener('click', function() {
+    state.presentationMode = !state.presentationMode;
+    document.body.classList.toggle('presentation-mode', state.presentationMode);
+    this.textContent = state.presentationMode ? '🔙 ふつうに もどす' : '📺 こくばんモード';
+    try {
+      if (state.presentationMode && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function() {});
+      } else if (!state.presentationMode && document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function() {});
+      }
+    } catch (e) {}
+    setTimeout(syncCanvasSize, 80);
+  });
+
+  // Teacher Set Modal (F-22)
+  document.getElementById('btn-teacher').addEventListener('click', function() {
+    if (state.teacherSet) {
+      document.getElementById('set-title-input').value = state.teacherSet.title;
+      state.pickerSelected = state.teacherSet.chars.slice();
+    }
+    renderTeacherPicker();
+    document.getElementById('teacher-modal').classList.add('open');
+  });
+
+  document.getElementById('btn-close-teacher').addEventListener('click', function() {
+    document.getElementById('teacher-modal').classList.remove('open');
+  });
+
+  document.querySelectorAll('#picker-cat-bar .row-pill').forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      state.pickerCat = pill.getAttribute('data-pcat');
+      document.querySelectorAll('#picker-cat-bar .row-pill').forEach(function(p) { p.classList.remove('active'); });
+      pill.classList.add('active');
+      renderTeacherPicker();
+    });
+  });
+
+  document.getElementById('btn-clear-set').addEventListener('click', function() {
+    state.pickerSelected = [];
+    renderTeacherPicker();
+    document.getElementById('set-share-box').style.display = 'none';
+  });
+
+  document.getElementById('btn-apply-set').addEventListener('click', function() {
+    if (state.pickerSelected.length === 0) {
+      alert('もじを 1つ いじょう えらんでね！');
+      return;
+    }
+    const title = document.getElementById('set-title-input').value.trim() || 'きょうの れんしゅう';
+    const code = encodeTeacherSet(title, state.pickerSelected);
+    document.getElementById('set-code-text').textContent = '#set=' + code;
+    document.getElementById('set-share-box').style.display = 'block';
+    applyTeacherSet({ title: title, chars: state.pickerSelected.slice() }, true);
+  });
+
+  document.getElementById('btn-copy-code').addEventListener('click', function() {
+    const text = document.getElementById('set-code-text').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        document.getElementById('btn-copy-code').textContent = '✅ コピーしました';
+        setTimeout(function() {
+          document.getElementById('btn-copy-code').textContent = '📋 コピーする';
+        }, 1600);
+      }).catch(function() {});
+    }
+  });
+
+  document.getElementById('btn-import-set').addEventListener('click', function() {
+    const val = document.getElementById('set-import-input').value;
+    const parsed = decodeTeacherSet(val);
+    if (!parsed) {
+      alert('コードが よみこめませんでした。');
+      return;
+    }
+    applyTeacherSet(parsed, true);
+    document.getElementById('teacher-modal').classList.remove('open');
+  });
+
+  // Print Modal (F-24)
+  document.getElementById('btn-print').addEventListener('click', function() {
+    const setBtn = document.getElementById('btn-print-set');
+    const weakBtn = document.getElementById('btn-print-weak');
+    setBtn.style.display = state.teacherSet ? 'inline-flex' : 'none';
+    weakBtn.style.display = getWeakChars().length > 0 ? 'inline-flex' : 'none';
+    document.getElementById('print-modal').classList.add('open');
+  });
+
+  document.getElementById('btn-close-print').addEventListener('click', function() {
+    document.getElementById('print-modal').classList.remove('open');
+  });
+
+  document.getElementById('btn-print-current').addEventListener('click', function() {
+    printChars([state.currentChar], 'かきじゅん れんしゅうプリント（' + state.currentChar + '）');
+  });
+
+  document.getElementById('btn-print-set').addEventListener('click', function() {
+    if (state.teacherSet) {
+      printChars(state.teacherSet.chars, state.teacherSet.title);
+    }
+  });
+
+  document.getElementById('btn-print-weak').addEventListener('click', function() {
+    const weak = getWeakChars().map(function(it) { return it.char; });
+    if (weak.length > 0) printChars(weak, 'にがてな もじ れんしゅうプリント');
+  });
+
+  window.addEventListener('hashchange', checkHashOnLoad);
+  window.addEventListener('resize', syncCanvasSize);
+
+  // =========================================================================
+  // 13. INITIALIZATION
+  // =========================================================================
+  updateWeakCount();
+  renderRowFilters();
+  selectChar('あ');
+  checkHashOnLoad();
+  syncCanvasSize();
+  requestAnimationFrame(tickAnimation);
+})();
+</script>
 </body>
 </html>
